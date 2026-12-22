@@ -46,11 +46,11 @@ button:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 24px 7vw;
+  padding: 28px 7vw;
 }
 
 .site-header {
-  min-height: 86px;
+  min-height: 98px;
 }
 
 .brand {
@@ -62,12 +62,12 @@ button:focus-visible {
 
 .brand img {
   display: block;
-  width: min(200px, 44vw);
+  width: min(240px, 48vw);
   height: auto;
 }
 
 .site-footer .brand img {
-  width: min(150px, 40vw);
+  width: min(185px, 44vw);
 }
 
 .brand img {
@@ -79,10 +79,32 @@ nav {
   gap: clamp(18px, 3vw, 42px);
 }
 
-nav a,
-.site-footer > a:last-child {
-  font-size: 0.8rem;
+.site-header nav a {
+  font-size: 1rem;
   text-decoration: none;
+}
+
+.site-header nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.nav-icon {
+  display: inline-flex;
+  width: 1em;
+  height: 1em;
+  flex: 0 0 1em;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  font-size: 0.9em;
+  line-height: 1;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .chapter-nav {
@@ -131,7 +153,7 @@ nav a,
 .hero {
   position: relative;
   display: grid;
-  min-height: min(720px, 52vw);
+  min-height: clamp(560px, 47.5vw, 700px);
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   align-items: stretch;
   padding: 0;
@@ -142,7 +164,7 @@ nav a,
   position: relative;
   grid-column: 2;
   grid-row: 1;
-  min-height: min(720px, 52vw);
+  min-height: 0;
 }
 
 .hero-image {
@@ -159,7 +181,7 @@ nav a,
   justify-self: end;
   width: 100%;
   z-index: 1;
-  max-width: 540px;
+  max-width: none;
   padding: clamp(28px, 5vw, 72px);
   padding-right: clamp(36px, 8vw, 120px);
   background: var(--paper);
@@ -207,6 +229,7 @@ h2 {
 
 .hero-copy > p:not(.eyebrow) {
   max-width: 390px;
+  margin-left: auto;
   margin-bottom: 30px;
 }
 
@@ -266,6 +289,63 @@ h2 {
 .section-wrap {
   width: min(1120px, 86vw);
   margin-inline: auto;
+}
+
+.legal-page {
+  min-height: calc(100vh - 220px);
+  padding-block: clamp(72px, 10vh, 120px);
+}
+
+.legal-page h1 {
+  margin-bottom: 24px;
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.legal-description,
+.legal-details {
+  max-width: 680px;
+}
+
+.legal-description {
+  color: var(--muted);
+}
+
+.legal-details {
+  margin-top: 48px;
+}
+
+.legal-details section + section {
+  margin-top: 34px;
+}
+
+.legal-policy {
+  margin-top: 48px;
+}
+
+.legal-policy > section + section {
+  margin-top: 34px;
+}
+
+.legal-policy section section {
+  margin-top: 20px;
+}
+
+.legal-details h2 {
+  margin-bottom: 10px;
+  font-size: 1.35rem;
+}
+
+.legal-policy h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.legal-details address {
+  font-style: normal;
 }
 
 .portfolio.section-wrap,
@@ -371,8 +451,19 @@ h2 {
   transition: filter 180ms ease;
 }
 
+.portfolio-card .image-placeholder img {
+  transition: transform 280ms ease;
+}
+
 .portfolio-card:hover .image-placeholder {
   filter: brightness(1.06);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-card:hover .image-placeholder img,
+  .portfolio-card:focus-within .image-placeholder img {
+    transform: scale(1.06);
+  }
 }
 
 .portfolio-card h3 {
@@ -570,9 +661,27 @@ h2 {
   color: var(--ink);
 }
 
-.site-footer p {
-  margin: 0;
-  font-size: 0.75rem;
+.footer-branding {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2vw, 30px);
+}
+
+.footer-link {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  color: var(--accent);
 }
 
 .instagram-section {
@@ -716,22 +825,31 @@ h2 {
   nav {
     width: 100%;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
+  }
+
+  .site-header nav a {
+    gap: 0.2em;
+    font-size: 0.9rem;
+  }
+
+  .nav-icon {
+    font-size: 0.85em;
   }
 
   .hero {
     min-height: 0;
     grid-template-columns: minmax(0, 1fr);
     align-items: stretch;
-    padding: 0 6vw 36px;
+    padding: 0 0 36px;
     overflow: visible;
   }
 
   .hero-visual {
     grid-column: 1;
     grid-row: 1;
-    min-height: 0;
-    aspect-ratio: 1;
+    min-height: 360px;
+    aspect-ratio: auto;
   }
 
   .hero-image {
@@ -743,13 +861,31 @@ h2 {
     grid-column: 1;
     grid-row: 2;
     justify-self: stretch;
+    width: auto;
     max-width: none;
+    margin-inline: 6vw;
     padding: 28px 25px 0;
     text-align: left;
   }
 
+  .hero-copy > p:not(.eyebrow) {
+    margin-left: 0;
+  }
+
   .section-wrap {
     width: 88vw;
+  }
+
+  .legal-page {
+    padding-block: 64px;
+  }
+
+  .legal-details {
+    margin-top: 36px;
+  }
+
+  .legal-policy {
+    margin-top: 36px;
   }
 
   .portfolio.section-wrap,
@@ -819,7 +955,28 @@ h2 {
   .site-footer {
     align-items: flex-start;
     flex-direction: column;
-    gap: 10px;
+    gap: 18px;
+  }
+
+  .site-footer .footer-links {
+    width: auto;
+    justify-content: flex-start;
+    gap: 22px;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-header nav {
+    gap: 0;
+  }
+
+  .site-header nav a {
+    gap: 0.12em;
+    font-size: 0.84rem;
+  }
+
+  .nav-icon {
+    font-size: 0.8em;
   }
 }
 

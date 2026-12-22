@@ -22,7 +22,7 @@
   },
   "intro": {
     "title": "Schön, dass du da bist!",
-    "text": "Zweisamkeiten, glückliche Momente und gemeinsame Erinnerungen: Mit viel Liebe zum Detail halte ich diese Augenblicke für euch und mit euch fest. Dabei ist mir wichtig, dass ihr euch wohlfühlt und den Moment ganz genießen könnt."
+    "text": "Bei einem Shooting sollt ihr euch ganz aufeinander und den Moment konzentrieren können. In einer entspannten, vertrauensvollen Atmosphäre entstehen natürliche Bilder, die eure Verbindung zeigen und euch auch später wieder mitten in diesen Augenblick zurückversetzen."
   },
   "portfolio": [
     {
@@ -126,5 +126,50 @@
       }
     ]
   },
-  "footer": "Mit Liebe fotografiert."
+  "imprint": {
+    "linkLabel": "Impressum",
+    "backLabel": "Zurück zur Startseite",
+    "eyebrow": "Rechtliches",
+    "title": "Impressum",
+    "description": "Portrait- und Gruppenfotografie in Oberbayern – für Beilngries, Greding, Berching und Dietfurt.",
+    "providerHeading": "Angaben zum Anbieter",
+    "provider": "Annika Banek Fotografie",
+    "address": "92339 Beilngries in Oberbayern",
+    "contactHeading": "Kontakt",
+    "email": "kontakt@annikabanekfotografie.de",
+    "phone": "0176 72650120",
+    "legalSections": [
+      {
+        "title": "Haftungsausschluss",
+        "subsections": [
+          {
+            "title": "Haftung für Inhalte",
+            "paragraphs": [
+              "Die Inhalte dieser Website werden sorgfältig zusammengestellt. Eine Zusicherung, dass alle Angaben jederzeit vollständig, richtig und aktuell sind, können wir jedoch nicht geben. Für eigene Inhalte gelten die gesetzlichen Bestimmungen. Werden wir auf einen konkreten Rechtsverstoß aufmerksam, prüfen wir den betroffenen Inhalt und ergreifen, soweit erforderlich, geeignete Maßnahmen."
+            ]
+          },
+          {
+            "title": "Haftung für Links",
+            "paragraphs": [
+              "Diese Website verweist auf externe Seiten, deren Inhalte von den jeweiligen Betreibern verantwortet werden. Auf deren Gestaltung und spätere Änderungen haben wir keinen fortlaufenden Einfluss. Erhalten wir konkrete Hinweise auf rechtswidrige Inhalte, prüfen wir die Verlinkung und entfernen sie gegebenenfalls."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Urheberrecht",
+        "paragraphs": [
+          "Texte, Fotografien und andere eigene Werke auf dieser Website sind urheberrechtlich geschützt. Nutzungen außerhalb der gesetzlichen Erlaubnisse bedürfen der Zustimmung der jeweiligen Rechteinhaber.",
+          "Informationen zu möglichen Foto-Lizenzen gibt es auf Anfrage. Rechte Dritter werden beachtet; Hinweise auf mögliche Rechtsverletzungen bitte an die im Impressum genannte Kontaktadresse senden."
+        ]
+      },
+      {
+        "title": "Datenschutz",
+        "paragraphs": [
+          "Das Kontaktformular übermittelt keine Nachricht direkt an einen Website-Server. Beim Absenden wird ein vorausgefüllter E-Mail-Entwurf an die Kontaktadresse geöffnet; die Nachricht wird erst nach Bestätigung in deinem Mailprogramm versendet. Die Angaben einer Anfrage werden zur Bearbeitung und Beantwortung verwendet.",
+          "Auf der Startseite sind Beiträge von Instagram eingebettet. Wenn diese Inhalte geladen werden, kann dein Browser eine Verbindung zu Instagram herstellen. Für eine dortige Datenverarbeitung gelten die Datenschutzhinweise des Anbieters."
+        ]
+      }
+    ]
+  }
 }

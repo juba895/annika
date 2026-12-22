@@ -5,8 +5,15 @@ const setText = (selector, value) => {
   }
 };
 
+const setLinkText = (selector, href, text) => {
+  const element = document.querySelector(selector);
+  if (!element || typeof href !== "string" || typeof text !== "string") return;
+  element.href = href;
+  element.textContent = text;
+};
+
 const setImage = (container, path, alt) => {
-  if (!path) return;
+  if (!container || !path) return;
 
   const image = document.createElement("img");
   image.src = path;
@@ -330,8 +337,105 @@ const renderInstagram = (instagram) => {
   document.body.append(script);
 };
 
+const renderLegalSections = (sections) => {
+  const container = document.querySelector("#imprint-legal-sections");
+  if (!container) return;
+
+  const appendParagraphs = (parent, paragraphs) => {
+    for (const text of paragraphs) {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = text;
+      parent.append(paragraph);
+    }
+  };
+
+  const renderedSections = sections.map((entry, index) => {
+    const section = document.createElement("section");
+    const heading = document.createElement("h2");
+    heading.id = `imprint-legal-heading-${index + 1}`;
+    heading.textContent = entry.title;
+    section.setAttribute("aria-labelledby", heading.id);
+    section.append(heading);
+
+    if (entry.subsections) {
+      entry.subsections.forEach((subsection, subsectionIndex) => {
+        const subsectionElement = document.createElement("section");
+        const subsectionHeading = document.createElement("h3");
+        subsectionHeading.id = `imprint-legal-heading-${index + 1}-${subsectionIndex + 1}`;
+        subsectionHeading.textContent = subsection.title;
+        subsectionElement.setAttribute("aria-labelledby", subsectionHeading.id);
+        subsectionElement.append(subsectionHeading);
+        appendParagraphs(subsectionElement, subsection.paragraphs);
+        section.append(subsectionElement);
+      });
+    } else {
+      appendParagraphs(section, entry.paragraphs);
+    }
+
+    return section;
+  });
+
+  container.replaceChildren(...renderedSections);
+};
+
+const renderImprint = (imprint) => {
+  const requiredKeys = [
+    "linkLabel",
+    "backLabel",
+    "eyebrow",
+    "title",
+    "description",
+    "providerHeading",
+    "provider",
+    "address",
+    "contactHeading",
+    "email",
+    "phone"
+  ];
+  if (!requiredKeys.every((key) => typeof imprint?.[key] === "string" && imprint[key].trim())) {
+    console.error("Impressumsangaben sind nicht vollständig konfiguriert.");
+    return;
+  }
+
+  const isParagraphList = (paragraphs) => Array.isArray(paragraphs)
+    && paragraphs.length > 0
+    && paragraphs.every((text) => typeof text === "string" && text.trim());
+  const isValidLegalSection = (section) => typeof section?.title === "string"
+    && section.title.trim()
+    && (Array.isArray(section.subsections)
+      ? section.subsections.length > 0
+        && section.subsections.every((subsection) => typeof subsection.title === "string"
+          && subsection.title.trim()
+          && isParagraphList(subsection.paragraphs))
+      : isParagraphList(section.paragraphs));
+  if (!Array.isArray(imprint?.legalSections)
+    || imprint.legalSections.length === 0
+    || !imprint.legalSections.every(isValidLegalSection)) {
+    console.error("Impressumstexte sind nicht vollständig konfiguriert.");
+    return;
+  }
+
+  setText("#imprint-link", imprint.linkLabel);
+  if (!document.querySelector("#imprint-title")) return;
+
+  setText("#imprint-home-link", imprint.backLabel);
+  setText("#imprint-footer-home", imprint.backLabel);
+  setText("#imprint-eyebrow", imprint.eyebrow);
+  setText("#imprint-title", imprint.title);
+  setText("#imprint-description", imprint.description);
+  setText("#imprint-provider-heading", imprint.providerHeading);
+  setText("#imprint-provider", imprint.provider);
+  setText("#imprint-address", imprint.address);
+  setText("#imprint-contact-heading", imprint.contactHeading);
+  setLinkText("#imprint-email", `mailto:${imprint.email}`, imprint.email);
+  setLinkText("#imprint-phone", `tel:${imprint.phone.replace(/[^\d+]/g, "")}`, imprint.phone);
+  renderLegalSections(imprint.legalSections);
+};
+
 const renderSite = (site) => {
-  document.title = site.brand ? `${site.brand} – Fotografie` : "Fotografie";
+  document.title = document.querySelector("#imprint-title") && site.imprint?.title
+    ? `${site.imprint.title} – ${site.brand ?? "Fotografie"}`
+    : site.brand ? `${site.brand} – Fotografie` : "Fotografie";
   renderChapterNavigation(site.chapterNavigation);
   setLogo("#brand", site.logo, site.brand);
   setLogo("#footer-brand", site.logo, site.brand);
@@ -345,7 +449,7 @@ const renderSite = (site) => {
   setText("#about-text", site.about?.text);
   setText("#contact-title", site.contact?.title);
   setText("#contact-text", site.contact?.text);
-  setText("#footer-note", site.footer);
+  renderImprint(site.imprint);
   renderContact(site.contact);
 
   setImage(document.querySelector("#hero-image"), site.hero?.image, site.hero?.imageAlt ?? "");
@@ -363,7 +467,8 @@ try {
   site = await response.json();
 } catch (error) {
   console.error("Website-Inhalte konnten nicht geladen werden:", error);
-  document.querySelector("#content-error").hidden = false;
+  const contentError = document.querySelector("#content-error");
+  if (contentError) contentError.hidden = false;
 }
 
 if (site !== undefined) renderSite(site);

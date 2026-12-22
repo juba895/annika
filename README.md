@@ -16,6 +16,8 @@ Die Instagram-Profiladresse und die eingebetteten Beitragslinks stehen ebenfalls
 
 Das Kontaktformular und die Empfängeradresse stehen in `content/site.json`. Name, E-Mail-Adresse, Anlass und Nachricht sind Pflichtangaben; Wunschdatum und Ort sind optional. Die eigene E-Mail-Adresse wird für Rückfragen in den Entwurf aufgenommen. Der Klartext-Entwurf hebt die Feldnamen in Großbuchstaben hervor und trennt die Nachricht optisch ab. Beim Absenden öffnet sich ein vorausgefüllter E-Mail-Entwurf im Mailprogramm; die absendende Person muss die E-Mail dort noch verschicken. Für automatischen Versand wäre ein zusätzlicher Formular-Dienst oder ein Backend nötig.
 
+Die Impressum-Seite ist unter `impressum.html` erreichbar. Ihre Angaben und die eigenständig formulierten Kurztexte zu Haftung, Urheberrecht und Datenschutz liegen im Abschnitt `imprint` in `content/site.json`. Die Texte sind keine Rechtsberatung und sollten vor einer Veröffentlichung geprüft und an die tatsächlichen Abläufe und den Hosting-Anbieter angepasst werden. Auch die vollständige Geschäftsanschrift sollte ergänzt werden; die Referenzseite nennt nur Postleitzahl und Ort.
+
 ## Lokal ansehen
 
 Öffne im Projektordner ein Terminal und starte einen lokalen Webserver, zum Beispiel:
