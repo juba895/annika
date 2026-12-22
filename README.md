@@ -4,11 +4,11 @@ Eine kleine Website mit HTML, CSS und JavaScript – ohne Framework und ohne CMS
 
 ## Inhalte ändern
 
-Texte, Kategorien und die maßgeblichen Bildpfade stehen in [`content/site.json`](content/site.json). Die `index.html` enthält die lokalen Bilder zusätzlich als sichtbare HTML-Vorschau; beim Laden werden sie mit den Werten aus der JSON-Datei abgeglichen. Die JSON-Datei lässt sich mit einem Texteditor bearbeiten. Achte beim Ändern auf die Anführungszeichen und Kommas der JSON-Syntax.
+Texte, Kategorien und Bildpfade stehen in [`content/site.json`](content/site.json). Die `index.html` enthält die lokalen Bilder zusätzlich als sichtbare HTML-Vorschau; beim Laden werden sie mit den Werten aus der JSON-Datei abgeglichen. Die JSON-Datei lässt sich mit einem Texteditor bearbeiten. Achte beim Ändern auf die Anführungszeichen und Kommas der JSON-Syntax.
 
 Lege eigene Fotos in `images/` ab und trage den jeweiligen Pfad bei `image` ein, zum Beispiel `images/hochzeit-01.jpg`. Ein leerer Bildpfad zeigt stattdessen einen gestalteten Platzhalter. Das Logo und die aktuell verwendeten Fotos sind ebenfalls lokal in `images/` gespeichert.
 
-Die Portfolio-Kategorien lassen sich wie der Instagram-Feed horizontal durchblättern. Die Pfeile, Scroll-/Wischgeste und Tastaturbedienung sind verfügbar. Portfolio-Fotos lassen sich anklicken und in einer großen Ansicht betrachten. Schließen geht über das ×-Symbol, einen Klick neben das Foto oder die Escape-Taste.
+Die Portfolio-Kategorien lassen sich wie der Instagram-Feed horizontal durchblättern. Die Pfeile, Scroll-/Wischgeste und Tastaturbedienung sind verfügbar. Jede Kategorie verweist in `content/site.json` nur auf ihren Galerie-Ordner. Die darin verwendeten Bilder stehen manuell in der `index.json` des jeweiligen Galerieordners. Beim Hinzufügen oder Entfernen eines Fotos muss auch diese Liste angepasst werden. Ein Klick auf das Vorschaubild öffnet die scrollbare Galerie; geschlossen wird sie über das ×-Symbol, einen Klick neben den Dialog oder Escape.
 
 Auf großen Bildschirmen zeigt eine Punktnavigation am rechten Rand die Kapitel an und führt direkt dorthin. Ihre Bezeichnungen und Zielabschnitte stehen in `content/site.json`; auf schmalen Displays wird sie ausgeblendet.
 
@@ -35,3 +35,4 @@ Rufe dann `http://localhost:8000` im Browser auf. Ein Server ist nötig, damit d
 - `js/main.js` – lädt Inhalte aus der JSON-Datei
 - `content/site.json` – bearbeitbare Website-Inhalte
 - `images/` – eigene Fotos
+- `images/gallery/` – Portfolio-Fotos und manuell gepflegte `index.json`-Dateilisten

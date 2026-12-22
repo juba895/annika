@@ -5,12 +5,30 @@
     "alt": "Annika Banek Fotografie"
   },
   "chapterNavigation": [
-    { "id": "start", "label": "Start" },
-    { "id": "intro", "label": "Willkommen" },
-    { "id": "ueber-mich", "label": "Über mich" },
-    { "id": "portfolio", "label": "Portfolio" },
-    { "id": "instagram", "label": "Instagram" },
-    { "id": "kontakt", "label": "Kontakt" }
+    {
+      "id": "start",
+      "label": "Start"
+    },
+    {
+      "id": "intro",
+      "label": "Willkommen"
+    },
+    {
+      "id": "ueber-mich",
+      "label": "Über mich"
+    },
+    {
+      "id": "portfolio",
+      "label": "Portfolio"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram"
+    },
+    {
+      "id": "kontakt",
+      "label": "Kontakt"
+    }
   ],
   "hero": {
     "eyebrow": "Fotografin aus dem Altmühltal",
@@ -28,38 +46,48 @@
     {
       "title": "Hochzeiten",
       "description": "Eure besonderen Momente und die Geschichte eures Tages.",
-      "image": "images/portfolio-hochzeiten.jpg"
+      "image": "images/portfolio-hochzeiten.jpg",
+      "gallery": "images/gallery/hochzeiten/"
     },
     {
       "title": "Portrait",
       "description": "Individuelle Portraits, die Persönlichkeit zeigen.",
-      "image": "images/portfolio-portrait.jpg"
+      "image": "images/portfolio-portrait.jpg",
+      "gallery": "images/gallery/portrait/"
     },
     {
       "title": "Paare",
       "description": "Natürliche Bilder von euch und eurer gemeinsamen Zeit.",
-      "image": "images/portfolio-paare.jpg"
+      "image": "images/portfolio-paare.jpg",
+      "gallery": "images/gallery/paare/"
     },
     {
       "title": "Gruppen",
       "description": "Gemeinsame Erinnerungen mit Freunden und Familie.",
-      "image": "images/portfolio-gruppen.jpg"
+      "image": "images/portfolio-gruppen.jpg",
+      "gallery": "images/gallery/gruppen/"
     },
     {
       "title": "Bewerbungsbilder",
       "description": "Professionelle Bilder für deinen nächsten Schritt.",
-      "image": "images/portfolio-bewerbungsbilder.jpg"
+      "image": "images/portfolio-bewerbungsbilder.jpg",
+      "gallery": "images/gallery/bewerbungsbilder/"
     },
     {
       "title": "Familienglück",
       "description": "Liebevolle Erinnerungen mit der ganzen Familie.",
-      "image": "images/portfolio-familienglueck.jpg"
+      "image": "images/portfolio-familienglueck.jpg",
+      "gallery": "images/gallery/familienglueck/"
     }
   ],
   "portfolioNavigation": {
     "trackLabel": "Portfolio-Kategorien, horizontal durchscrollen",
     "previousLabel": "Vorherige Portfolio-Kategorien",
-    "nextLabel": "Weitere Portfolio-Kategorien"
+    "nextLabel": "Weitere Portfolio-Kategorien",
+    "galleryButtonLabel": "Galerie ansehen",
+    "closeLabel": "Galerie schließen",
+    "galleryLoadingLabel": "Galerie wird geladen …",
+    "galleryErrorLabel": "Galerie konnte nicht geladen werden. Erneut versuchen."
   },
   "about": {
     "title": "Annika – Fotografin mit Herz & Seele",
@@ -78,14 +106,38 @@
       "messageLabel": "Deine Nachricht",
       "eventLabel": "Anlass",
       "eventOptions": [
-        { "value": "", "label": "Bitte auswählen" },
-        { "value": "Hochzeit", "label": "Hochzeit" },
-        { "value": "Paarshooting", "label": "Paarshooting" },
-        { "value": "Portraitshooting", "label": "Portrait" },
-        { "value": "Gruppenshooting", "label": "Gruppenshooting" },
-        { "value": "Bewerbungsbilder", "label": "Bewerbungsbilder" },
-        { "value": "Familienshooting", "label": "Familienshooting" },
-        { "value": "Sonstiges", "label": "Sonstiges" }
+        {
+          "value": "",
+          "label": "Bitte auswählen"
+        },
+        {
+          "value": "Hochzeit",
+          "label": "Hochzeit"
+        },
+        {
+          "value": "Paarshooting",
+          "label": "Paarshooting"
+        },
+        {
+          "value": "Portraitshooting",
+          "label": "Portrait"
+        },
+        {
+          "value": "Gruppenshooting",
+          "label": "Gruppenshooting"
+        },
+        {
+          "value": "Bewerbungsbilder",
+          "label": "Bewerbungsbilder"
+        },
+        {
+          "value": "Familienshooting",
+          "label": "Familienshooting"
+        },
+        {
+          "value": "Sonstiges",
+          "label": "Sonstiges"
+        }
       ],
       "dateLabel": "Wunschdatum (optional)",
       "timeLabel": "Wunsch-Uhrzeit (optional)",

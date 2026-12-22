@@ -125,7 +125,16 @@ const renderPortfolio = (items, navigation) => {
 
   const previousButton = document.querySelector("#portfolio-previous");
   const nextButton = document.querySelector("#portfolio-next");
-  if (!previousButton || !nextButton || !navigation?.trackLabel || !navigation?.previousLabel || !navigation?.nextLabel) {
+  if (!previousButton
+    || !nextButton
+    || !navigation?.trackLabel
+    || !navigation?.previousLabel
+    || !navigation?.nextLabel
+    || !navigation?.galleryButtonLabel
+    || !navigation?.galleryLoadingLabel
+    || !navigation?.galleryErrorLabel
+    || !navigation?.closeLabel
+    ) {
     console.error("Portfolio-Navigation ist nicht vollständig konfiguriert.");
   } else {
     grid.setAttribute("aria-label", navigation.trackLabel);
@@ -134,24 +143,131 @@ const renderPortfolio = (items, navigation) => {
   }
 
   const photoViewer = document.querySelector("#photo-viewer");
-  const photoViewerImage = document.querySelector("#photo-viewer-image");
-  if (photoViewer instanceof HTMLDialogElement && photoViewerImage instanceof HTMLImageElement) {
-    grid.addEventListener("click", (event) => {
+  const photoViewerGallery = document.querySelector("#photo-viewer-gallery");
+  const photoViewerClose = document.querySelector("#photo-viewer-close");
+  const galleries = new WeakMap();
+  let viewerTrigger = null;
+
+  const restoreViewerFocus = () => {
+    const trigger = viewerTrigger;
+    viewerTrigger = null;
+    if (trigger?.isConnected) {
+      setTimeout(() => trigger.focus({ preventScroll: true }), 0);
+    }
+  };
+
+  const openViewer = (photos, title, trigger) => {
+    const figures = photos.map((photo) => {
+      const figure = document.createElement("figure");
+      figure.className = "photo-viewer-item";
+      const image = document.createElement("img");
+      image.src = photo.src;
+      image.alt = photo.alt;
+      image.loading = "lazy";
+      image.addEventListener("error", () => {
+        console.error(`Galeriefoto konnte nicht geladen werden: ${photo.src}`);
+      }, { once: true });
+      figure.append(image);
+      return figure;
+    });
+
+    photoViewer.setAttribute("aria-label", title);
+    photoViewerGallery.setAttribute("aria-label", `${title} – Fotogalerie`);
+    const columns = document.createElement("div");
+    columns.className = "photo-viewer-columns";
+    columns.append(...figures);
+    photoViewerGallery.replaceChildren(columns);
+    viewerTrigger = trigger;
+    photoViewer.showModal();
+    photoViewerGallery.scrollTop = 0;
+    photoViewerGallery.focus({ preventScroll: true });
+  };
+
+  const loadGallery = async (directory, title) => {
+    const folderUrl = new URL(directory, document.baseURI);
+    const galleryRoot = new URL("images/gallery/", document.baseURI);
+    if (folderUrl.origin !== galleryRoot.origin
+      || !folderUrl.pathname.startsWith(galleryRoot.pathname)
+      || !folderUrl.pathname.endsWith("/")) {
+      throw new Error(`Ungültiger Galerie-Ordner: ${directory}`);
+    }
+
+    const response = await fetch(new URL("index.json", folderUrl));
+    if (!response.ok) {
+      throw new Error(`Galerie-Dateiliste konnte nicht geladen werden (HTTP ${response.status}).`);
+    }
+    const manifest = await response.json();
+    const isImageName = (name) => typeof name === "string"
+      && name.trim() === name
+      && name !== "."
+      && name !== ".."
+      && !name.includes("/")
+      && !name.includes("\\")
+      && /\.(?:jpe?g|png|webp|avif)$/i.test(name);
+    if (!Array.isArray(manifest.files) || manifest.files.length === 0 || !manifest.files.every(isImageName)) {
+      throw new Error(`Galerie-Dateiliste ist ungültig oder leer: ${directory}`);
+    }
+
+    return manifest.files.map((name, index) => ({
+      src: new URL(name, folderUrl).href,
+      alt: `${title}, Foto ${index + 1}`
+    }));
+  };
+
+  if (photoViewer instanceof HTMLDialogElement
+    && photoViewerGallery instanceof HTMLElement
+    && photoViewerClose instanceof HTMLButtonElement
+    && navigation?.closeLabel) {
+    photoViewerClose.setAttribute("aria-label", navigation.closeLabel);
+    photoViewerClose.addEventListener("click", restoreViewerFocus);
+    grid.addEventListener("click", async (event) => {
       const photoButton = event.target.closest(".portfolio-photo");
       if (!photoButton) return;
-      photoViewerImage.src = photoButton.dataset.photo;
-      photoViewerImage.alt = photoButton.dataset.photoAlt;
-      photoViewer.showModal();
-    });
-    photoViewer.addEventListener("click", (event) => {
-      if (event.target === photoViewer) photoViewer.close();
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && photoViewer.open) {
-        event.preventDefault();
-        photoViewer.close();
+      const gallery = galleries.get(photoButton);
+      if (!gallery) {
+        openViewer([{
+          src: photoButton.dataset.photo,
+          alt: photoButton.dataset.photoAlt
+        }], photoButton.dataset.photoAlt, photoButton);
+        return;
+      }
+
+      const status = photoButton.closest(".portfolio-card").querySelector(".portfolio-gallery-status");
+      photoButton.disabled = true;
+      photoButton.setAttribute("aria-busy", "true");
+      photoButton.setAttribute("aria-label", `${navigation.galleryLoadingLabel}: ${gallery.title}`);
+      status.textContent = navigation.galleryLoadingLabel;
+      status.hidden = false;
+      try {
+        const photos = await loadGallery(gallery.directory, gallery.title);
+        openViewer(photos, gallery.title, photoButton);
+        status.hidden = true;
+      } catch (error) {
+        console.error(`Galerie konnte nicht geladen werden: ${gallery.directory}`, error);
+        status.textContent = navigation.galleryErrorLabel;
+      } finally {
+        photoButton.disabled = false;
+        photoButton.removeAttribute("aria-busy");
+        photoButton.setAttribute("aria-label", `${navigation.galleryButtonLabel}: ${gallery.title}`);
       }
     });
+    photoViewer.addEventListener("click", (event) => {
+      if (event.target === photoViewer) {
+        photoViewer.close();
+        restoreViewerFocus();
+      }
+    });
+    photoViewer.addEventListener("close", restoreViewerFocus);
+    document.addEventListener("keydown", (event) => {
+      if (!photoViewer.open) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        photoViewer.close();
+        restoreViewerFocus();
+      }
+    });
+  } else {
+    console.error("Fotoansicht ist nicht vollständig konfiguriert.");
   }
 
   for (const item of items) {
@@ -160,6 +276,9 @@ const renderPortfolio = (items, navigation) => {
       continue;
     }
 
+    const galleryDirectory = typeof item.gallery === "string" && item.gallery.trim()
+      ? item.gallery
+      : null;
     const card = document.createElement("article");
     card.className = "portfolio-card";
 
@@ -175,11 +294,16 @@ const renderPortfolio = (items, navigation) => {
       const photoButton = document.createElement("button");
       photoButton.type = "button";
       photoButton.className = "portfolio-photo";
-      photoButton.setAttribute("aria-label", `Foto vergrößern: ${item.title}`);
+      photoButton.setAttribute("aria-label", galleryDirectory
+        ? `${navigation.galleryButtonLabel}: ${item.title}`
+        : `${item.title} – Foto vergrößern`);
       photoButton.dataset.photo = item.image;
       photoButton.dataset.photoAlt = item.title;
       photoButton.append(imageContainer);
       card.append(photoButton);
+      if (galleryDirectory) {
+        galleries.set(photoButton, { directory: galleryDirectory, title: item.title });
+      }
     } else {
       card.append(imageContainer);
     }
@@ -190,6 +314,15 @@ const renderPortfolio = (items, navigation) => {
     description.textContent = item.description;
 
     card.append(title, description);
+    if (galleryDirectory && item.image) {
+      const status = document.createElement("p");
+      status.className = "portfolio-gallery-status";
+      status.setAttribute("role", "status");
+      status.hidden = true;
+      card.append(status);
+    } else if (item.gallery !== undefined) {
+      console.error(`Der Galerie-Ordner für „${item.title}“ ist ungültig.`);
+    }
     grid.append(card);
   }
 

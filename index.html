@@ -174,11 +174,11 @@
       </section>
     </main>
 
-    <dialog class="photo-viewer" id="photo-viewer" aria-label="Foto in vergrößerter Ansicht">
+    <dialog class="photo-viewer" id="photo-viewer" aria-label="Fotogalerie">
       <form method="dialog">
-        <button class="photo-viewer-close" type="submit" aria-label="Fotoansicht schließen">×</button>
+        <button class="photo-viewer-close" id="photo-viewer-close" type="submit">×</button>
       </form>
-      <img id="photo-viewer-image" alt="">
+      <div class="photo-viewer-gallery" id="photo-viewer-gallery" role="region" tabindex="0"></div>
     </dialog>
 
     <footer class="site-footer">
