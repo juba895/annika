@@ -46,6 +46,74 @@ const setLogo = (selector, logo, brand) => {
   }, { once: true });
 };
 
+const setupMobileNavigation = (labels) => {
+  const toggle = document.querySelector("#mobile-menu-toggle");
+  const menu = document.querySelector("#mobile-menu");
+  const closeButton = document.querySelector("#mobile-menu-close");
+  const menuLinks = document.querySelector("#mobile-menu-links");
+  const desktopNavigation = document.querySelector(".site-main-nav");
+  if (!toggle || !menu || !closeButton || !menuLinks || !desktopNavigation) return;
+
+  if (
+    typeof labels?.openLabel !== "string" ||
+    !labels.openLabel.trim() ||
+    typeof labels.closeLabel !== "string" ||
+    !labels.closeLabel.trim()
+  ) {
+    console.error("Beschriftungen für die mobile Navigation fehlen.");
+    return;
+  }
+
+  menuLinks.replaceChildren(desktopNavigation.cloneNode(true));
+  toggle.setAttribute("aria-label", labels.openLabel);
+  closeButton.setAttribute("aria-label", labels.closeLabel);
+
+  const resetToggle = () => {
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", labels.openLabel);
+    toggle.focus();
+  };
+  const closeMenu = () => {
+    if (!menu.open) return;
+    menu.close();
+    resetToggle();
+  };
+
+  toggle.addEventListener("click", () => {
+    if (menu.open) return;
+    menu.showModal();
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", labels.closeLabel);
+    closeButton.focus();
+  });
+  closeButton.addEventListener("click", closeMenu);
+  menu.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeMenu();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !menu.open) return;
+    event.preventDefault();
+    closeMenu();
+  });
+  menu.addEventListener("close", resetToggle);
+  menu.addEventListener("click", (event) => {
+    if (event.target !== menu) return;
+    const bounds = menu.getBoundingClientRect();
+    if (
+      event.clientX < bounds.left ||
+      event.clientX > bounds.right ||
+      event.clientY < bounds.top ||
+      event.clientY > bounds.bottom
+    ) {
+      closeMenu();
+    }
+  });
+  menuLinks.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("a")) closeMenu();
+  });
+};
+
 const renderChapterNavigation = (chapters) => {
   const nav = document.querySelector("#chapter-nav");
   if (!nav) return;
@@ -627,6 +695,7 @@ const renderSite = (site) => {
   setText("#contact-title", site.contact?.title);
   setText("#contact-text", site.contact?.text);
   renderImprint(site.imprint);
+  setupMobileNavigation(site.mobileNavigation);
   renderContact(site.contact);
 
   renderFooterSocials(site.instagram, site.footerSocials);

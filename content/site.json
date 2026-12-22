@@ -30,6 +30,10 @@
       "label": "Kontakt"
     }
   ],
+  "mobileNavigation": {
+    "openLabel": "Menü öffnen",
+    "closeLabel": "Menü schließen"
+  },
   "hero": {
     "eyebrow": "Fotografin aus dem Altmühltal",
     "title": "Hey, ich bin Annika!",
