@@ -7,6 +7,7 @@
   --line: #dedbd4;
   --serif: Georgia, "Times New Roman", serif;
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --feature-section-min-height: clamp(627px, 47.5vw, 713px);
 }
 
 * {
@@ -153,7 +154,7 @@ nav {
 .hero {
   position: relative;
   display: grid;
-  min-height: clamp(560px, 47.5vw, 700px);
+  min-height: var(--feature-section-min-height);
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   align-items: stretch;
   padding: 0;
@@ -528,35 +529,32 @@ h2 {
 
 .about {
   display: grid;
-  min-height: 560px;
+  min-height: var(--feature-section-min-height);
   grid-template-columns: 1fr 1fr;
   background: #eeebe5;
 }
 
 .about-image {
+  position: relative;
   min-height: 500px;
   background:
     radial-gradient(ellipse at 52% 38%, rgb(255 255 255 / 48%), transparent 31%),
     linear-gradient(140deg, #d8c8bc, #b99583 48%, #9a8072);
 }
 
+.about-image img {
+  position: absolute;
+  inset: 0;
+}
+
 .about-copy {
   align-self: center;
-  max-width: 540px;
-  padding: 70px clamp(36px, 8vw, 120px);
+  max-width: none;
+  padding: clamp(48px, 4.5vw, 70px) clamp(36px, 8vw, 120px);
 }
 
 .about-copy > p:not(.eyebrow) {
   margin-bottom: 25px;
-}
-
-.text-link {
-  display: inline-flex;
-  gap: 15px;
-  padding-bottom: 5px;
-  border-bottom: 1px solid var(--accent);
-  font-size: 0.82rem;
-  text-decoration: none;
 }
 
 .contact {
@@ -600,6 +598,10 @@ h2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
   margin-bottom: 18px;
+}
+
+.contact-field-wide {
+  grid-column: 1 / -1;
 }
 
 .contact-field label {
@@ -929,6 +931,7 @@ h2 {
 
   .about {
     grid-template-columns: 1fr;
+    min-height: 0;
   }
 
   .about-image {

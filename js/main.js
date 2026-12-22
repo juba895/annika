@@ -205,7 +205,7 @@ const renderContact = (contact) => {
   const recipient = typeof contact?.email === "string" ? contact.email.trim() : "";
   if (!form || !status) return;
 
-  const copyKeys = ["requiredTitle", "optionalTitle", "nameLabel", "emailLabel", "messageLabel", "eventLabel", "dateLabel", "locationLabel", "submitLabel", "subject"];
+  const copyKeys = ["requiredTitle", "optionalTitle", "nameLabel", "messageLabel", "eventLabel", "dateLabel", "timeLabel", "locationLabel", "peopleLabel", "sourceLabel", "submitLabel", "subject"];
   const eventOptions = Array.isArray(copy?.eventOptions)
     && copy.eventOptions.length > 1
     && copy.eventOptions.every((option) => typeof option.value === "string" && typeof option.label === "string");
@@ -219,11 +219,13 @@ const renderContact = (contact) => {
   setText("#contact-required-title", copy.requiredTitle);
   setText("#contact-optional-title", copy.optionalTitle);
   setText("#contact-name-label", copy.nameLabel);
-  setText("#contact-email-label", copy.emailLabel);
   setText("#contact-message-label", copy.messageLabel);
   setText("#contact-event-label", copy.eventLabel);
   setText("#contact-date-label", copy.dateLabel);
+  setText("#contact-time-label", copy.timeLabel);
   setText("#contact-location-label", copy.locationLabel);
+  setText("#contact-people-label", copy.peopleLabel);
+  setText("#contact-source-label", copy.sourceLabel);
   setText("#contact-submit", copy.submitLabel);
 
   const eventSelect = document.querySelector("#contact-event");
@@ -244,11 +246,13 @@ const renderContact = (contact) => {
     const details = [
       { label: copy.eventLabel, value: data.get("event") },
       { label: copy.dateLabel, value: data.get("date") },
-      { label: copy.locationLabel, value: data.get("location") }
+      { label: copy.timeLabel, value: data.get("time") },
+      { label: copy.locationLabel, value: data.get("location") },
+      { label: copy.peopleLabel, value: data.get("people") },
+      { label: copy.sourceLabel, value: data.get("source") }
     ].filter((detail) => typeof detail.value === "string" && detail.value.trim());
     const body = [
       formatDetail(copy.nameLabel, data.get("name")),
-      formatDetail(copy.emailLabel, data.get("email")),
       ...details.map((detail) => formatDetail(detail.label, detail.value)),
       "",
       copy.messageLabel.toLocaleUpperCase("de-DE"),

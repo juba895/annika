@@ -75,7 +75,6 @@
       "requiredTitle": "Pflichtangaben",
       "optionalTitle": "Weitere Angaben (optional)",
       "nameLabel": "Dein Name",
-      "emailLabel": "Deine E-Mail-Adresse für Rückfragen",
       "messageLabel": "Deine Nachricht",
       "eventLabel": "Anlass",
       "eventOptions": [
@@ -89,7 +88,10 @@
         { "value": "Sonstiges", "label": "Sonstiges" }
       ],
       "dateLabel": "Wunschdatum (optional)",
+      "timeLabel": "Wunsch-Uhrzeit (optional)",
       "locationLabel": "Ort / Location (optional)",
+      "peopleLabel": "Anzahl der Personen (optional)",
+      "sourceLabel": "Wie hast du mich gefunden? (optional)",
       "submitLabel": "Nachricht verfassen",
       "subject": "Anfrage über Annika Banek Fotografie"
     }
