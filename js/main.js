@@ -44,6 +44,27 @@ const renderPortfolio = (items) => {
   if (!grid || !Array.isArray(items)) return;
   grid.replaceChildren();
 
+  const photoViewer = document.querySelector("#photo-viewer");
+  const photoViewerImage = document.querySelector("#photo-viewer-image");
+  if (photoViewer instanceof HTMLDialogElement && photoViewerImage instanceof HTMLImageElement) {
+    grid.addEventListener("click", (event) => {
+      const photoButton = event.target.closest(".portfolio-photo");
+      if (!photoButton) return;
+      photoViewerImage.src = photoButton.dataset.photo;
+      photoViewerImage.alt = photoButton.dataset.photoAlt;
+      photoViewer.showModal();
+    });
+    photoViewer.addEventListener("click", (event) => {
+      if (event.target === photoViewer) photoViewer.close();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && photoViewer.open) {
+        event.preventDefault();
+        photoViewer.close();
+      }
+    });
+  }
+
   for (const item of items) {
     if (typeof item.title !== "string" || typeof item.description !== "string") {
       console.error("Ein Portfolio-Eintrag hat keinen gültigen Titel oder Beschreibung.");
@@ -61,14 +82,89 @@ const renderPortfolio = (items) => {
     imageContainer.append(placeholder);
     setImage(imageContainer, item.image, item.title);
 
+    if (item.image) {
+      const photoButton = document.createElement("button");
+      photoButton.type = "button";
+      photoButton.className = "portfolio-photo";
+      photoButton.setAttribute("aria-label", `Foto vergrößern: ${item.title}`);
+      photoButton.dataset.photo = item.image;
+      photoButton.dataset.photoAlt = item.title;
+      photoButton.append(imageContainer);
+      card.append(photoButton);
+    } else {
+      card.append(imageContainer);
+    }
+
     const title = document.createElement("h3");
     title.textContent = item.title;
     const description = document.createElement("p");
     description.textContent = item.description;
 
-    card.append(imageContainer, title, description);
+    card.append(title, description);
     grid.append(card);
   }
+};
+
+const renderContact = (contact) => {
+  const form = document.querySelector("#contact-form");
+  const status = document.querySelector("#contact-form-status");
+  const copy = contact?.form;
+  const recipient = typeof contact?.email === "string" ? contact.email.trim() : "";
+  if (!form || !status) return;
+
+  const copyKeys = ["requiredTitle", "optionalTitle", "nameLabel", "emailLabel", "messageLabel", "eventLabel", "dateLabel", "locationLabel", "submitLabel", "subject"];
+  const eventOptions = Array.isArray(copy?.eventOptions)
+    && copy.eventOptions.length > 1
+    && copy.eventOptions.every((option) => typeof option.value === "string" && typeof option.label === "string");
+  if (!recipient.includes("@") || !copyKeys.every((key) => typeof copy?.[key] === "string" && copy[key].trim()) || !eventOptions) {
+    console.error("Kontaktformular ist nicht vollständig konfiguriert.");
+    form.hidden = true;
+    status.textContent = "Das Kontaktformular ist derzeit nicht verfügbar.";
+    return;
+  }
+
+  setText("#contact-required-title", copy.requiredTitle);
+  setText("#contact-optional-title", copy.optionalTitle);
+  setText("#contact-name-label", copy.nameLabel);
+  setText("#contact-email-label", copy.emailLabel);
+  setText("#contact-message-label", copy.messageLabel);
+  setText("#contact-event-label", copy.eventLabel);
+  setText("#contact-date-label", copy.dateLabel);
+  setText("#contact-location-label", copy.locationLabel);
+  setText("#contact-submit", copy.submitLabel);
+
+  const eventSelect = document.querySelector("#contact-event");
+  eventSelect.replaceChildren();
+  for (const item of copy.eventOptions) {
+    const option = document.createElement("option");
+    option.value = item.value;
+    option.textContent = item.label;
+    option.selected = item.value === "";
+    option.disabled = item.value === "";
+    eventSelect.append(option);
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const formatDetail = (label, value) => `${label.toLocaleUpperCase("de-DE")}: ${value}`;
+    const details = [
+      { label: copy.eventLabel, value: data.get("event") },
+      { label: copy.dateLabel, value: data.get("date") },
+      { label: copy.locationLabel, value: data.get("location") }
+    ].filter((detail) => typeof detail.value === "string" && detail.value.trim());
+    const body = [
+      formatDetail(copy.nameLabel, data.get("name")),
+      formatDetail(copy.emailLabel, data.get("email")),
+      ...details.map((detail) => formatDetail(detail.label, detail.value)),
+      "",
+      copy.messageLabel.toLocaleUpperCase("de-DE"),
+      "------------------------------",
+      String(data.get("message"))
+    ].join("\n");
+    const mailto = `mailto:${recipient}?subject=${encodeURIComponent(copy.subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
+  });
 };
 
 const renderInstagram = (instagram) => {
@@ -181,11 +277,7 @@ const renderSite = (site) => {
   setText("#contact-title", site.contact?.title);
   setText("#contact-text", site.contact?.text);
   setText("#footer-note", site.footer);
-
-  if (typeof site.contact?.email === "string" && site.contact.email.includes("@")) {
-    const contactLink = document.querySelector("#contact-link");
-    contactLink.href = `mailto:${site.contact.email}`;
-  }
+  renderContact(site.contact);
 
   setImage(document.querySelector("#hero-image"), site.hero?.image, site.hero?.imageAlt ?? "");
   setImage(document.querySelector("#about-image"), site.about?.image, site.about?.imageAlt ?? "");

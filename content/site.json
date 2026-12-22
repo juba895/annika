@@ -40,9 +40,28 @@
     "imageAlt": "Annika lächelnd im Portrait"
   },
   "contact": {
-    "title": "Erzählt mir von euren Plänen.",
-    "text": "Wenn euch meine Art und meine Arbeit gefällt, freue ich mich sehr, von euch zu hören!",
-    "email": "hallo@example.de"
+    "title": "Du planst ein Shooting?",
+    "text": "Schreib mir ein paar Zeilen zu deinen Ideen – ich freue mich, von dir zu hören.",
+    "email": "kontakt@annikabanekfotografie.de",
+    "form": {
+      "requiredTitle": "Pflichtangaben",
+      "optionalTitle": "Weitere Angaben (optional)",
+      "nameLabel": "Dein Name",
+      "emailLabel": "Deine E-Mail-Adresse für Rückfragen",
+      "messageLabel": "Deine Nachricht",
+      "eventLabel": "Anlass",
+      "eventOptions": [
+        { "value": "", "label": "Bitte auswählen" },
+        { "value": "Hochzeit", "label": "Hochzeit" },
+        { "value": "Paarshooting", "label": "Paarshooting" },
+        { "value": "Portrait", "label": "Portrait" },
+        { "value": "Sonstiges", "label": "Sonstiges" }
+      ],
+      "dateLabel": "Wunschdatum (optional)",
+      "locationLabel": "Ort / Location (optional)",
+      "submitLabel": "Nachricht verfassen",
+      "subject": "Anfrage über Annika Banek Fotografie"
+    }
   },
   "instagram": {
     "username": "annikabanekfotografie",
