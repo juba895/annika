@@ -639,6 +639,7 @@ html:has(.photo-viewer[open]) {
 
 .photo-viewer-item {
   break-inside: avoid;
+  min-height: 180px;
   margin: 0 0 24px;
 }
 

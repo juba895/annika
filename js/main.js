@@ -215,6 +215,8 @@ const renderPortfolio = (items, navigation) => {
   const photoViewerClose = document.querySelector("#photo-viewer-close");
   const galleries = new WeakMap();
   let viewerTrigger = null;
+  let imageObserver = null;
+  let loadNearbyImages = null;
 
   const restoreViewerFocus = () => {
     const trigger = viewerTrigger;
@@ -229,9 +231,8 @@ const renderPortfolio = (items, navigation) => {
       const figure = document.createElement("figure");
       figure.className = "photo-viewer-item";
       const image = document.createElement("img");
-      image.src = photo.src;
       image.alt = photo.alt;
-      image.loading = "lazy";
+      image.dataset.src = photo.src;
       image.addEventListener("error", () => {
         console.error(`Galeriefoto konnte nicht geladen werden: ${photo.src}`);
       }, { once: true });
@@ -249,6 +250,39 @@ const renderPortfolio = (items, navigation) => {
     photoViewer.showModal();
     photoViewerGallery.scrollTop = 0;
     photoViewerGallery.focus({ preventScroll: true });
+
+    const loadImage = (image) => {
+      const source = image.dataset.src;
+      if (!source) return;
+      image.src = source;
+      delete image.dataset.src;
+    };
+    loadNearbyImages = () => {
+      const galleryBottom = photoViewerGallery.getBoundingClientRect().bottom + 300;
+      figures.forEach((figure) => {
+        const image = figure.querySelector("img");
+        if (image.dataset.src && figure.getBoundingClientRect().top <= galleryBottom) {
+          loadImage(image);
+        }
+      });
+    };
+    photoViewerGallery.addEventListener("scroll", loadNearbyImages, { passive: true });
+    if ("IntersectionObserver" in window) {
+      imageObserver = new IntersectionObserver((entries, observer) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          loadImage(entry.target.querySelector("img"));
+          observer.unobserve(entry.target);
+        }
+      }, {
+        root: photoViewerGallery,
+        rootMargin: "300px 0px"
+      });
+      figures.forEach((figure) => imageObserver.observe(figure));
+      loadNearbyImages();
+    } else {
+      loadNearbyImages();
+    }
   };
 
   const loadGallery = async (directory, title) => {
@@ -325,7 +359,15 @@ const renderPortfolio = (items, navigation) => {
         restoreViewerFocus();
       }
     });
-    photoViewer.addEventListener("close", restoreViewerFocus);
+    photoViewer.addEventListener("close", () => {
+      imageObserver?.disconnect();
+      imageObserver = null;
+      if (loadNearbyImages) {
+        photoViewerGallery.removeEventListener("scroll", loadNearbyImages);
+        loadNearbyImages = null;
+      }
+      restoreViewerFocus();
+    });
     document.addEventListener("keydown", (event) => {
       if (!photoViewer.open) return;
       if (event.key === "Escape") {
