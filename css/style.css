@@ -395,9 +395,10 @@ h2 {
 
 .portfolio-feed {
   display: grid;
-  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
   align-items: center;
   gap: 12px;
+  padding-inline: 48px;
 }
 
 .portfolio-grid {
@@ -500,12 +501,16 @@ h2 {
   color: #fff;
 }
 
+html:has(.photo-viewer[open]) {
+  overflow: hidden;
+}
+
 .photo-viewer[open] {
   display: block;
 }
 
 .photo-viewer::backdrop {
-  background: rgb(0 0 0 / 92%);
+  background: #080808;
 }
 
 .photo-viewer form {
@@ -751,10 +756,11 @@ h2 {
 
 .instagram-feed {
   display: grid;
-  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
   align-items: center;
   gap: 12px;
   margin-bottom: 24px;
+  padding-inline: 48px;
 }
 
 .instagram-grid {
@@ -795,26 +801,50 @@ h2 {
 
 .carousel-arrow {
   display: grid;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   place-items: center;
-  border: 1px solid rgb(222 219 212 / 85%);
+  justify-self: center;
+  align-self: center;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
-  background: rgb(248 246 242 / 92%);
-  color: var(--ink);
-  font: inherit;
-  font-size: 1.25rem;
-  line-height: 1;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
   cursor: pointer;
-  transition: background-color 160ms ease, opacity 160ms ease;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.carousel-arrow svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.carousel-arrow path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .carousel-arrow:hover:not(:disabled) {
-  background: #fff;
+  background: #51493f;
+  transform: scale(1.06);
+}
+
+.carousel-arrow:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .carousel-arrow:disabled {
-  opacity: 0.35;
+  background: #77736b;
+  color: #fff;
+  box-shadow: none;
   cursor: default;
 }
 
@@ -938,19 +968,20 @@ h2 {
   }
 
   .portfolio-feed {
-    grid-template-columns: 32px minmax(0, 1fr) 32px;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
     gap: 6px;
+    padding-inline: 0;
   }
 
   .instagram-feed {
-    grid-template-columns: 32px minmax(0, 1fr) 32px;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
     gap: 6px;
+    padding-inline: 0;
   }
 
   .carousel-arrow {
-    width: 32px;
-    height: 32px;
-    font-size: 1.1rem;
+    width: 44px;
+    height: 44px;
   }
 
   .intro {
