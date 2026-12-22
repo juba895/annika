@@ -39,6 +39,56 @@ const setLogo = (selector, logo, brand) => {
   }, { once: true });
 };
 
+const renderChapterNavigation = (chapters) => {
+  const nav = document.querySelector("#chapter-nav");
+  if (!nav) return;
+  if (!Array.isArray(chapters) || chapters.length === 0) {
+    console.error("Kapitel-Navigation ist nicht konfiguriert.");
+    return;
+  }
+
+  const links = [];
+  for (const chapter of chapters) {
+    const target = typeof chapter.id === "string" ? document.getElementById(chapter.id) : null;
+    if (!target || typeof chapter.label !== "string" || !chapter.label.trim()) {
+      console.error("Ein Eintrag der Kapitel-Navigation ist ungültig.", chapter);
+      continue;
+    }
+
+    const link = document.createElement("a");
+    link.href = `#${chapter.id}`;
+    link.setAttribute("aria-label", chapter.label);
+    link.title = chapter.label;
+    link.dataset.sectionId = chapter.id;
+    nav.append(link);
+    links.push(link);
+  }
+
+  if (links.length === 0) return;
+  nav.hidden = false;
+
+  const setActiveChapter = (id) => {
+    for (const link of links) {
+      if (link.dataset.sectionId === id) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    }
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    const active = entries
+      .filter((entry) => entry.isIntersecting)
+      .sort((first, second) => first.boundingClientRect.top - second.boundingClientRect.top)[0];
+    if (active) setActiveChapter(active.target.id);
+  }, { rootMargin: "-42% 0px -42% 0px", threshold: 0 });
+
+  for (const link of links) {
+    observer.observe(document.getElementById(link.dataset.sectionId));
+  }
+};
+
 const renderPortfolio = (items) => {
   const grid = document.querySelector("#portfolio-grid");
   if (!grid || !Array.isArray(items)) return;
@@ -264,6 +314,7 @@ const renderInstagram = (instagram) => {
 
 const renderSite = (site) => {
   document.title = site.brand ? `${site.brand} – Fotografie` : "Fotografie";
+  renderChapterNavigation(site.chapterNavigation);
   setLogo("#brand", site.logo, site.brand);
   setLogo("#footer-brand", site.logo, site.brand);
   setText("#hero-eyebrow", site.hero?.eyebrow);

@@ -4,6 +4,14 @@
     "image": "images/logo-annika-banek.png",
     "alt": "Annika Banek Fotografie"
   },
+  "chapterNavigation": [
+    { "id": "start", "label": "Start" },
+    { "id": "intro", "label": "Willkommen" },
+    { "id": "ueber-mich", "label": "Über mich" },
+    { "id": "portfolio", "label": "Portfolio" },
+    { "id": "instagram", "label": "Instagram" },
+    { "id": "kontakt", "label": "Kontakt" }
+  ],
   "hero": {
     "eyebrow": "Fotografin aus dem Altmühltal",
     "title": "Hey, ich bin Annika!",

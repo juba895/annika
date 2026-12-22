@@ -15,19 +15,21 @@
         <img src="images/logo-annika-banek.png" alt="Annika Banek Fotografie">
       </a>
       <nav aria-label="Hauptnavigation">
-        <a href="#ueber-mich">Über mich</a>
+        <a href="#start">Über mich</a>
         <a href="#portfolio">Portfolio</a>
         <a href="#instagram">Instagram</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
     </header>
 
-    <main id="start">
+    <nav class="chapter-nav" id="chapter-nav" aria-label="Kapitel-Navigation" hidden></nav>
+
+    <main>
       <div id="content-error" class="content-error" role="alert" hidden>
         Die Website-Inhalte konnten nicht geladen werden. Bitte öffne die Seite über einen lokalen Webserver.
       </div>
 
-      <section class="hero" aria-labelledby="hero-title">
+      <section class="hero" id="start" aria-labelledby="hero-title">
         <div class="hero-image image-placeholder" id="hero-image">
           <img src="images/annika-portrait-hero.jpg" alt="Annika im Portrait im Freien">
         </div>
@@ -40,7 +42,7 @@
         <p class="hero-note" id="hero-note"></p>
       </section>
 
-      <section class="intro section-wrap" aria-labelledby="intro-title">
+      <section class="intro section-wrap" id="intro" aria-labelledby="intro-title">
         <p class="eyebrow">Schön, dass du da bist</p>
         <h2 id="intro-title"></h2>
         <p class="intro-copy" id="intro-text"></p>

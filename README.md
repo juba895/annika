@@ -10,6 +10,8 @@ Lege eigene Fotos in `images/` ab und trage den jeweiligen Pfad bei `image` ein,
 
 Die Portfolio-Fotos lassen sich anklicken und in einer großen Ansicht betrachten. Schließen geht über das ×-Symbol, einen Klick neben das Foto oder die Escape-Taste.
 
+Auf großen Bildschirmen zeigt eine Punktnavigation am rechten Rand die Kapitel an und führt direkt dorthin. Ihre Bezeichnungen und Zielabschnitte stehen in `content/site.json`; auf schmalen Displays wird sie ausgeblendet.
+
 Die Instagram-Profiladresse und die eingebetteten Beitragslinks stehen ebenfalls in `content/site.json`. Die Beiträge werden über das offizielle Instagram-Embed geladen. Dafür wird beim Seitenaufruf eine Verbindung zu Instagram hergestellt; Browser- oder Tracking-Schutz kann Einbettungen blockieren. Die Auswahl ist fest und aktualisiert sich nicht automatisch. Für andere oder neuere Beiträge müssen die URLs dort aktualisiert werden. Die horizontalen Karten lassen sich mit den seitlichen Pfeilen oder per Wisch-/Scrollgeste durchblättern; ihre Kartenflächen sind gleich hoch.
 
 Das Kontaktformular und die Empfängeradresse stehen in `content/site.json`. Name, E-Mail-Adresse, Anlass und Nachricht sind Pflichtangaben; Wunschdatum und Ort sind optional. Die eigene E-Mail-Adresse wird für Rückfragen in den Entwurf aufgenommen. Der Klartext-Entwurf hebt die Feldnamen in Großbuchstaben hervor und trennt die Nachricht optisch ab. Beim Absenden öffnet sich ein vorausgefüllter E-Mail-Entwurf im Mailprogramm; die absendende Person muss die E-Mail dort noch verschicken. Für automatischen Versand wäre ein zusätzlicher Formular-Dienst oder ein Backend nötig.
