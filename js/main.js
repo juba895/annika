@@ -89,10 +89,42 @@ const renderChapterNavigation = (chapters) => {
   }
 };
 
-const renderPortfolio = (items) => {
+const setupHorizontalScroller = (grid, previousButton, nextButton, itemSelector) => {
+  const updateScrollButtons = () => {
+    previousButton.disabled = grid.scrollLeft <= 3;
+    nextButton.disabled = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 3;
+  };
+
+  const scrollGrid = (direction) => {
+    const item = grid.querySelector(itemSelector);
+    const gap = Number.parseFloat(getComputedStyle(grid).columnGap) || 0;
+    const step = item ? item.getBoundingClientRect().width + gap : grid.clientWidth * 0.8;
+    grid.scrollBy({ left: direction * step, behavior: "auto" });
+    updateScrollButtons();
+  };
+
+  previousButton.addEventListener("click", () => scrollGrid(-1));
+  nextButton.addEventListener("click", () => scrollGrid(1));
+  grid.addEventListener("scroll", updateScrollButtons, { passive: true });
+  grid.addEventListener("load", updateScrollButtons, true);
+  window.addEventListener("resize", updateScrollButtons);
+  updateScrollButtons();
+};
+
+const renderPortfolio = (items, navigation) => {
   const grid = document.querySelector("#portfolio-grid");
   if (!grid || !Array.isArray(items)) return;
   grid.replaceChildren();
+
+  const previousButton = document.querySelector("#portfolio-previous");
+  const nextButton = document.querySelector("#portfolio-next");
+  if (!previousButton || !nextButton || !navigation?.trackLabel || !navigation?.previousLabel || !navigation?.nextLabel) {
+    console.error("Portfolio-Navigation ist nicht vollständig konfiguriert.");
+  } else {
+    grid.setAttribute("aria-label", navigation.trackLabel);
+    previousButton.setAttribute("aria-label", navigation.previousLabel);
+    nextButton.setAttribute("aria-label", navigation.nextLabel);
+  }
 
   const photoViewer = document.querySelector("#photo-viewer");
   const photoViewerImage = document.querySelector("#photo-viewer-image");
@@ -152,6 +184,10 @@ const renderPortfolio = (items) => {
 
     card.append(title, description);
     grid.append(card);
+  }
+
+  if (previousButton && nextButton) {
+    setupHorizontalScroller(grid, previousButton, nextButton, ".portfolio-card");
   }
 };
 
@@ -225,24 +261,6 @@ const renderInstagram = (instagram) => {
   const nextButton = document.querySelector("#instagram-next");
   if (!profileLink || !grid || !status || !previousButton || !nextButton || !Array.isArray(instagram?.posts)) return;
 
-  const updateScrollButtons = () => {
-    previousButton.disabled = grid.scrollLeft <= 3;
-    nextButton.disabled = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 3;
-  };
-
-  const scrollGrid = (direction) => {
-    const card = grid.querySelector(".instagram-card");
-    const gap = Number.parseFloat(getComputedStyle(grid).columnGap) || 0;
-    const step = card ? card.getBoundingClientRect().width + gap : grid.clientWidth * 0.8;
-    grid.scrollBy({ left: direction * step, behavior: "auto" });
-    updateScrollButtons();
-  };
-
-  previousButton.addEventListener("click", () => scrollGrid(-1));
-  nextButton.addEventListener("click", () => scrollGrid(1));
-  grid.addEventListener("scroll", updateScrollButtons, { passive: true });
-  window.addEventListener("resize", updateScrollButtons);
-
   setText("#instagram-title", instagram.title);
   setText("#instagram-text", instagram.text);
   const posts = [];
@@ -292,7 +310,7 @@ const renderInstagram = (instagram) => {
     return;
   }
 
-  updateScrollButtons();
+  setupHorizontalScroller(grid, previousButton, nextButton, ".instagram-card");
   status.textContent = "Instagram-Beiträge werden geladen …";
   const script = document.createElement("script");
   script.src = "https://www.instagram.com/embed.js";
@@ -332,7 +350,7 @@ const renderSite = (site) => {
 
   setImage(document.querySelector("#hero-image"), site.hero?.image, site.hero?.imageAlt ?? "");
   setImage(document.querySelector("#about-image"), site.about?.image, site.about?.imageAlt ?? "");
-  renderPortfolio(site.portfolio);
+  renderPortfolio(site.portfolio, site.portfolioNavigation);
   renderInstagram(site.instagram);
 };
 

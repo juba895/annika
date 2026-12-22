@@ -30,8 +30,11 @@
       </div>
 
       <section class="hero" id="start" aria-labelledby="hero-title">
-        <div class="hero-image image-placeholder" id="hero-image">
-          <img src="images/annika-portrait-hero.jpg" alt="Annika im Portrait im Freien">
+        <div class="hero-visual">
+          <div class="hero-image image-placeholder" id="hero-image">
+            <img src="images/annika-portrait-hero.jpg" alt="Annika im Portrait im Freien">
+          </div>
+          <p class="hero-note" id="hero-note"></p>
         </div>
         <div class="hero-copy">
           <p class="eyebrow" id="hero-eyebrow"></p>
@@ -39,7 +42,6 @@
           <p id="hero-text"></p>
           <a class="button" href="#portfolio">Portfolio entdecken <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="hero-note" id="hero-note"></p>
       </section>
 
       <section class="intro section-wrap" id="intro" aria-labelledby="intro-title">
@@ -68,22 +70,14 @@
           </div>
           <p>Jeder Moment ist anders. Genau das macht ihn besonders.</p>
         </div>
-        <div class="portfolio-grid" id="portfolio-grid">
-          <article class="portfolio-card">
-            <div class="image-placeholder">
-              <img src="images/portfolio-02.jpg" alt="Hochzeitsfotografie">
-            </div>
-          </article>
-          <article class="portfolio-card">
-            <div class="image-placeholder">
-              <img src="images/portfolio-03.jpg" alt="Paarfotografie">
-            </div>
-          </article>
-          <article class="portfolio-card">
-            <div class="image-placeholder">
-              <img src="images/portfolio-04.jpg" alt="Portraitfotografie">
-            </div>
-          </article>
+        <div class="portfolio-feed">
+          <button class="carousel-arrow" id="portfolio-previous" type="button" aria-controls="portfolio-grid" disabled>
+            <span aria-hidden="true">←</span>
+          </button>
+          <div class="portfolio-grid" id="portfolio-grid" tabindex="0"></div>
+          <button class="carousel-arrow" id="portfolio-next" type="button" aria-controls="portfolio-grid" disabled>
+            <span aria-hidden="true">→</span>
+          </button>
         </div>
       </section>
 
@@ -94,16 +88,15 @@
           <p class="instagram-copy" id="instagram-text"></p>
           <a class="text-link instagram-profile" id="instagram-profile" href="https://www.instagram.com/annikabanekfotografie/" target="_blank" rel="noopener noreferrer"></a>
           <div class="instagram-feed">
-            <button class="instagram-arrow instagram-arrow-previous" id="instagram-previous" type="button" aria-label="Vorherige Instagram-Beiträge" aria-controls="instagram-grid" disabled>
+            <button class="carousel-arrow" id="instagram-previous" type="button" aria-label="Vorherige Instagram-Beiträge" aria-controls="instagram-grid" disabled>
               <span aria-hidden="true">←</span>
             </button>
             <div class="instagram-grid" id="instagram-grid" aria-label="Instagram-Beiträge, horizontal durchscrollen" tabindex="0"></div>
-            <button class="instagram-arrow instagram-arrow-next" id="instagram-next" type="button" aria-label="Weitere Instagram-Beiträge" aria-controls="instagram-grid" disabled>
+            <button class="carousel-arrow" id="instagram-next" type="button" aria-label="Weitere Instagram-Beiträge" aria-controls="instagram-grid" disabled>
               <span aria-hidden="true">→</span>
             </button>
           </div>
           <div class="instagram-controls">
-            <p class="instagram-privacy">Instagram-Beiträge werden direkt eingebettet. Dabei wird eine Verbindung zu Instagram hergestellt.</p>
             <p class="instagram-status" id="instagram-status" role="status"></p>
           </div>
         </div>

@@ -27,20 +27,40 @@
   "portfolio": [
     {
       "title": "Hochzeiten",
-      "description": "Eure Geschichte, liebevoll erzählt.",
-      "image": "images/portfolio-02.jpg"
+      "description": "Eure besonderen Momente und die Geschichte eures Tages.",
+      "image": "images/portfolio-hochzeiten.jpg"
+    },
+    {
+      "title": "Portrait",
+      "description": "Individuelle Portraits, die Persönlichkeit zeigen.",
+      "image": "images/portfolio-portrait.jpg"
     },
     {
       "title": "Paare",
-      "description": "Zeit zu zweit und Bilder ganz natürlich.",
-      "image": "images/portfolio-03.jpg"
+      "description": "Natürliche Bilder von euch und eurer gemeinsamen Zeit.",
+      "image": "images/portfolio-paare.jpg"
     },
     {
-      "title": "Portraits",
-      "description": "Persönliche Bilder, die sich nach euch anfühlen.",
-      "image": "images/portfolio-04.jpg"
+      "title": "Gruppen",
+      "description": "Gemeinsame Erinnerungen mit Freunden und Familie.",
+      "image": "images/portfolio-gruppen.jpg"
+    },
+    {
+      "title": "Bewerbungsbilder",
+      "description": "Professionelle Bilder für deinen nächsten Schritt.",
+      "image": "images/portfolio-bewerbungsbilder.jpg"
+    },
+    {
+      "title": "Familienglück",
+      "description": "Liebevolle Erinnerungen mit der ganzen Familie.",
+      "image": "images/portfolio-familienglueck.jpg"
     }
   ],
+  "portfolioNavigation": {
+    "trackLabel": "Portfolio-Kategorien, horizontal durchscrollen",
+    "previousLabel": "Vorherige Portfolio-Kategorien",
+    "nextLabel": "Weitere Portfolio-Kategorien"
+  },
   "about": {
     "title": "Annika – Fotografin mit Herz & Seele",
     "text": "Im schönen Altmühltal, genauer gesagt in Beilngries in Oberbayern, bin ich zu Hause. Was mich an der Fotografie bewegt? Die Einzigartigkeit und Schönheit eines Moments für immer festzuhalten. Durch meine ruhige Art könnt ihr eure gemeinsamen Momente und Erinnerungen entspannt genießen.",
@@ -62,7 +82,10 @@
         { "value": "", "label": "Bitte auswählen" },
         { "value": "Hochzeit", "label": "Hochzeit" },
         { "value": "Paarshooting", "label": "Paarshooting" },
-        { "value": "Portrait", "label": "Portrait" },
+        { "value": "Portraitshooting", "label": "Portrait" },
+        { "value": "Gruppenshooting", "label": "Gruppenshooting" },
+        { "value": "Bewerbungsbilder", "label": "Bewerbungsbilder" },
+        { "value": "Familienshooting", "label": "Familienshooting" },
         { "value": "Sonstiges", "label": "Sonstiges" }
       ],
       "dateLabel": "Wunschdatum (optional)",

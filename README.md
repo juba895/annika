@@ -8,7 +8,7 @@ Texte, Kategorien und die maßgeblichen Bildpfade stehen in [`content/site.json`
 
 Lege eigene Fotos in `images/` ab und trage den jeweiligen Pfad bei `image` ein, zum Beispiel `images/hochzeit-01.jpg`. Ein leerer Bildpfad zeigt stattdessen einen gestalteten Platzhalter. Das Logo und die aktuell verwendeten Fotos sind ebenfalls lokal in `images/` gespeichert.
 
-Die Portfolio-Fotos lassen sich anklicken und in einer großen Ansicht betrachten. Schließen geht über das ×-Symbol, einen Klick neben das Foto oder die Escape-Taste.
+Die Portfolio-Kategorien lassen sich wie der Instagram-Feed horizontal durchblättern. Die Pfeile, Scroll-/Wischgeste und Tastaturbedienung sind verfügbar. Portfolio-Fotos lassen sich anklicken und in einer großen Ansicht betrachten. Schließen geht über das ×-Symbol, einen Klick neben das Foto oder die Escape-Taste.
 
 Auf großen Bildschirmen zeigt eine Punktnavigation am rechten Rand die Kapitel an und führt direkt dorthin. Ihre Bezeichnungen und Zielabschnitte stehen in `content/site.json`; auf schmalen Displays wird sie ausgeblendet.
 
