@@ -1,0 +1,80 @@
+{
+  "brand": "Annika Banek Fotografie",
+  "logo": {
+    "image": "images/logo-annika-banek.png",
+    "alt": "Annika Banek Fotografie"
+  },
+  "hero": {
+    "eyebrow": "Fotografin aus dem Altmühltal",
+    "title": "Hey, ich bin Annika!",
+    "text": "Fotografin mit Herz & Seele – zu Hause in Beilngries. Mit viel Liebe zum Detail halte ich eure Zweisamkeiten, glücklichen Momente und gemeinsamen Erinnerungen fest.",
+    "note": "Beilngries · Altmühltal",
+    "image": "images/annika-portrait-hero.jpg",
+    "imageAlt": "Annika im Portrait im Freien"
+  },
+  "intro": {
+    "title": "Schön, dass du da bist!",
+    "text": "Zweisamkeiten, glückliche Momente und gemeinsame Erinnerungen: Mit viel Liebe zum Detail halte ich diese Augenblicke für euch und mit euch fest. Dabei ist mir wichtig, dass ihr euch wohlfühlt und den Moment ganz genießen könnt."
+  },
+  "portfolio": [
+    {
+      "title": "Hochzeiten",
+      "description": "Eure Geschichte, liebevoll erzählt.",
+      "image": "images/portfolio-02.jpg"
+    },
+    {
+      "title": "Paare",
+      "description": "Zeit zu zweit und Bilder ganz natürlich.",
+      "image": "images/portfolio-03.jpg"
+    },
+    {
+      "title": "Portraits",
+      "description": "Persönliche Bilder, die sich nach euch anfühlen.",
+      "image": "images/portfolio-04.jpg"
+    }
+  ],
+  "about": {
+    "title": "Annika – Fotografin mit Herz & Seele",
+    "text": "Im schönen Altmühltal, genauer gesagt in Beilngries in Oberbayern, bin ich zu Hause. Was mich an der Fotografie bewegt? Die Einzigartigkeit und Schönheit eines Moments für immer festzuhalten. Durch meine ruhige Art könnt ihr eure gemeinsamen Momente und Erinnerungen entspannt genießen.",
+    "image": "images/annika-portrait-about.jpg",
+    "imageAlt": "Annika lächelnd im Portrait"
+  },
+  "contact": {
+    "title": "Erzählt mir von euren Plänen.",
+    "text": "Wenn euch meine Art und meine Arbeit gefällt, freue ich mich sehr, von euch zu hören!",
+    "email": "hallo@example.de"
+  },
+  "instagram": {
+    "username": "annikabanekfotografie",
+    "profileUrl": "https://www.instagram.com/annikabanekfotografie/",
+    "title": "Für mehr Persönlichkeit folge mir auf Instagram!",
+    "text": "Einblicke in meine Arbeit und kleine Momente hinter den Kulissen.",
+    "posts": [
+      {
+        "url": "https://www.instagram.com/p/CwnWKqRMMqT/",
+        "caption": "🫶🏼"
+      },
+      {
+        "url": "https://www.instagram.com/p/CwhLB0xt22Z/",
+        "caption": "✨"
+      },
+      {
+        "url": "https://www.instagram.com/p/Cv7d0ofSYBi/",
+        "caption": "April-Hochzeit 💛"
+      },
+      {
+        "url": "https://www.instagram.com/p/Cuwmv69t4bk/",
+        "caption": "✨"
+      },
+      {
+        "url": "https://www.instagram.com/p/CuSZnAsrIhl/",
+        "caption": "✨"
+      },
+      {
+        "url": "https://www.instagram.com/p/CsLATN2tqnt/",
+        "caption": "💛"
+      }
+    ]
+  },
+  "footer": "Mit Liebe fotografiert."
+}
