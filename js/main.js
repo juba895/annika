@@ -474,6 +474,46 @@ const renderInstagram = (instagram) => {
   document.body.append(script);
 };
 
+const renderFooterSocials = (instagram, socials) => {
+  const links = [
+    {
+      selector: "#footer-instagram-link",
+      url: instagram?.profileUrl,
+      label: socials?.instagramLabel,
+      hostname: "www.instagram.com"
+    },
+    {
+      selector: "#footer-facebook-link",
+      url: socials?.facebookUrl,
+      label: socials?.facebookLabel,
+      hostname: "www.facebook.com"
+    }
+  ];
+
+  for (const { selector, url, label, hostname } of links) {
+    const link = document.querySelector(selector);
+    if (!link) continue;
+
+    try {
+      const profileUrl = new URL(url);
+      if (
+        profileUrl.protocol !== "https:" ||
+        profileUrl.hostname !== hostname ||
+        typeof label !== "string" ||
+        label.trim() === ""
+      ) {
+        throw new Error("Ungültige Social-Media-Link-Konfiguration.");
+      }
+      link.href = profileUrl.href;
+      link.setAttribute("aria-label", label);
+      link.hidden = false;
+    } catch (error) {
+      console.error("Social-Media-Link konnte nicht eingerichtet werden:", error);
+      link.hidden = true;
+    }
+  }
+};
+
 const renderLegalSections = (sections) => {
   const container = document.querySelector("#imprint-legal-sections");
   if (!container) return;
@@ -589,6 +629,7 @@ const renderSite = (site) => {
   renderImprint(site.imprint);
   renderContact(site.contact);
 
+  renderFooterSocials(site.instagram, site.footerSocials);
   setImage(document.querySelector("#hero-image"), site.hero?.image, site.hero?.imageAlt ?? "");
   setImage(document.querySelector("#about-image"), site.about?.image, site.about?.imageAlt ?? "");
   renderPortfolio(site.portfolio, site.portfolioNavigation);

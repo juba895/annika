@@ -180,6 +180,11 @@
       }
     ]
   },
+  "footerSocials": {
+    "instagramLabel": "Instagram-Profil öffnen",
+    "facebookUrl": "https://www.facebook.com/annikabanekfotografie/",
+    "facebookLabel": "Facebook-Seite öffnen"
+  },
   "imprint": {
     "linkLabel": "Impressum",
     "backLabel": "Zurück zur Startseite",
