@@ -1416,17 +1416,21 @@ html:has(.photo-viewer[open]) {
   }
 
   .photo-detail-image {
-    max-width: calc(100vw - 76px);
+    max-width: calc(100vw - 24px);
     max-height: calc(100vh - 80px);
     max-height: calc(100dvh - 80px);
   }
 
   .photo-detail-previous {
-    left: 0;
+    left: 12px;
+    border-radius: 50%;
+    background: rgb(8 8 8 / 42%);
   }
 
   .photo-detail-next {
-    right: 0;
+    right: 12px;
+    border-radius: 50%;
+    background: rgb(8 8 8 / 42%);
   }
 
   .about {
