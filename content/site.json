@@ -91,7 +91,11 @@
     "galleryButtonLabel": "Galerie ansehen",
     "closeLabel": "Galerie schließen",
     "galleryLoadingLabel": "Galerie wird geladen …",
-    "galleryErrorLabel": "Galerie konnte nicht geladen werden. Erneut versuchen."
+    "galleryErrorLabel": "Galerie konnte nicht geladen werden. Erneut versuchen.",
+    "zoomLabel": "Foto vergrößern",
+    "closePhotoLabel": "Foto schließen",
+    "previousPhotoLabel": "Vorheriges Foto",
+    "nextPhotoLabel": "Nächstes Foto"
   },
   "about": {
     "title": "Annika – Fotografin mit Herz & Seele",

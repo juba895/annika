@@ -6,8 +6,8 @@
     <meta name="description" content="Fotografie für echte Momente und gemeinsame Erinnerungen.">
     <meta name="theme-color" content="#f8f6f2">
     <title>Fotografie</title>
-    <link rel="stylesheet" href="css/style.css?v=37">
-    <script src="js/main.js?v=16" type="module"></script>
+    <link rel="stylesheet" href="css/style.css?v=41">
+    <script src="js/main.js?v=19" type="module"></script>
   </head>
   <body>
     <header class="site-header site-header-main" id="page-top">
@@ -193,6 +193,17 @@
         <button class="photo-viewer-close" id="photo-viewer-close" type="submit">×</button>
       </form>
       <div class="photo-viewer-gallery" id="photo-viewer-gallery" role="region" tabindex="0"></div>
+    </dialog>
+
+    <dialog class="photo-detail" id="photo-detail">
+      <button class="photo-detail-close" id="photo-detail-close" type="button">×</button>
+      <button class="photo-detail-previous" id="photo-detail-previous" type="button" aria-label="Vorheriges Foto">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"></path></svg>
+      </button>
+      <img class="photo-detail-image" id="photo-detail-image" alt="">
+      <button class="photo-detail-next" id="photo-detail-next" type="button" aria-label="Nächstes Foto">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"></path></svg>
+      </button>
     </dialog>
 
     <a class="back-to-top" href="#page-top" aria-label="Zurück zum Seitenanfang" hidden>

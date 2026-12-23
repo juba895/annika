@@ -219,6 +219,10 @@ const renderPortfolio = (items, navigation) => {
     || !navigation?.galleryLoadingLabel
     || !navigation?.galleryErrorLabel
     || !navigation?.closeLabel
+    || !navigation?.zoomLabel
+    || !navigation?.closePhotoLabel
+    || !navigation?.previousPhotoLabel
+    || !navigation?.nextPhotoLabel
     ) {
     console.error("Portfolio-Navigation ist nicht vollständig konfiguriert.");
   } else {
@@ -230,8 +234,15 @@ const renderPortfolio = (items, navigation) => {
   const photoViewer = document.querySelector("#photo-viewer");
   const photoViewerGallery = document.querySelector("#photo-viewer-gallery");
   const photoViewerClose = document.querySelector("#photo-viewer-close");
+  const photoDetail = document.querySelector("#photo-detail");
+  const photoDetailImage = document.querySelector("#photo-detail-image");
+  const photoDetailClose = document.querySelector("#photo-detail-close");
+  const photoDetailPrevious = document.querySelector("#photo-detail-previous");
+  const photoDetailNext = document.querySelector("#photo-detail-next");
   const galleries = new WeakMap();
   let viewerTrigger = null;
+  let detailTrigger = null;
+  let galleryPhotos = [];
   let imageObserver = null;
   let loadNearbyImages = null;
 
@@ -244,7 +255,8 @@ const renderPortfolio = (items, navigation) => {
   };
 
   const openViewer = (photos, title, trigger) => {
-    const figures = photos.map((photo) => {
+    galleryPhotos = photos;
+    const figures = photos.map((photo, index) => {
       const figure = document.createElement("figure");
       figure.className = "photo-viewer-item";
       const image = document.createElement("img");
@@ -253,7 +265,13 @@ const renderPortfolio = (items, navigation) => {
       image.addEventListener("error", () => {
         console.error(`Galeriefoto konnte nicht geladen werden: ${photo.src}`);
       }, { once: true });
-      figure.append(image);
+      const zoomButton = document.createElement("button");
+      zoomButton.type = "button";
+      zoomButton.className = "photo-viewer-zoom";
+      zoomButton.setAttribute("aria-label", `${photo.alt} – ${navigation.zoomLabel}`);
+      zoomButton.dataset.photoIndex = String(index);
+      zoomButton.append(image);
+      figure.append(zoomButton);
       return figure;
     });
 
@@ -302,6 +320,32 @@ const renderPortfolio = (items, navigation) => {
     }
   };
 
+  const updatePhotoDetail = (index) => {
+    const photo = galleryPhotos[index];
+    if (!photo) return;
+    photoDetailImage.src = photo.src;
+    photoDetailImage.alt = photo.alt;
+    photoDetail.setAttribute("aria-label", photo.alt);
+    photoDetailPrevious.disabled = galleryPhotos.length < 2;
+    photoDetailNext.disabled = galleryPhotos.length < 2;
+  };
+
+  const openPhotoDetail = (index, trigger) => {
+    if (!(photoDetail instanceof HTMLDialogElement)
+      || !(photoDetailImage instanceof HTMLImageElement)) return;
+    detailTrigger = trigger;
+    updatePhotoDetail(index);
+    photoDetail.showModal();
+    photoDetailClose.focus();
+  };
+
+  const changePhotoDetail = (direction) => {
+    const currentIndex = galleryPhotos.findIndex((photo) => photo.src === photoDetailImage.src);
+    if (currentIndex < 0 || galleryPhotos.length < 2) return;
+    const nextIndex = (currentIndex + direction + galleryPhotos.length) % galleryPhotos.length;
+    updatePhotoDetail(nextIndex);
+  };
+
   const loadGallery = async (directory, title) => {
     const folderUrl = new URL(directory, document.baseURI);
     const galleryRoot = new URL("images/gallery/", document.baseURI);
@@ -336,9 +380,62 @@ const renderPortfolio = (items, navigation) => {
   if (photoViewer instanceof HTMLDialogElement
     && photoViewerGallery instanceof HTMLElement
     && photoViewerClose instanceof HTMLButtonElement
+    && photoDetail instanceof HTMLDialogElement
+    && photoDetailImage instanceof HTMLImageElement
+    && photoDetailClose instanceof HTMLButtonElement
+    && photoDetailPrevious instanceof HTMLButtonElement
+    && photoDetailNext instanceof HTMLButtonElement
     && navigation?.closeLabel) {
     photoViewerClose.setAttribute("aria-label", navigation.closeLabel);
+    photoDetailClose.setAttribute("aria-label", navigation.closePhotoLabel);
+    photoDetailPrevious.setAttribute("aria-label", navigation.previousPhotoLabel);
+    photoDetailNext.setAttribute("aria-label", navigation.nextPhotoLabel);
     photoViewerClose.addEventListener("click", restoreViewerFocus);
+    photoDetailClose.addEventListener("click", () => photoDetail.close());
+    photoDetailPrevious.addEventListener("click", () => changePhotoDetail(-1));
+    photoDetailNext.addEventListener("click", () => changePhotoDetail(1));
+    photoDetailImage.addEventListener("error", () => {
+      console.error(`Galeriefoto konnte nicht geladen werden: ${photoDetailImage.src}`);
+    });
+    photoDetail.addEventListener("click", (event) => {
+      if (event.target === photoDetail) photoDetail.close();
+    });
+    photoDetail.addEventListener("close", () => {
+      const trigger = detailTrigger;
+      detailTrigger = null;
+      if (trigger?.isConnected) trigger.focus({ preventScroll: true });
+    });
+    photoDetail.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        photoDetail.close();
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        changePhotoDetail(-1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        changePhotoDetail(1);
+      }
+    });
+    let touchStartX = null;
+    photoDetail.addEventListener("touchstart", (event) => {
+      touchStartX = event.changedTouches.length === 1
+        ? event.changedTouches[0].clientX
+        : null;
+    }, { passive: true });
+    photoDetail.addEventListener("touchend", (event) => {
+      if (touchStartX === null || event.changedTouches.length !== 1) return;
+      const distance = event.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(distance) >= 45) changePhotoDetail(distance < 0 ? 1 : -1);
+    }, { passive: true });
+    photoViewerGallery.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      const zoomButton = event.target.closest(".photo-viewer-zoom");
+      if (!zoomButton) return;
+      openPhotoDetail(Number(zoomButton.dataset.photoIndex), zoomButton);
+    });
     grid.addEventListener("click", async (event) => {
       const photoButton = event.target.closest(".portfolio-photo");
       if (!photoButton) return;
@@ -386,7 +483,7 @@ const renderPortfolio = (items, navigation) => {
       restoreViewerFocus();
     });
     document.addEventListener("keydown", (event) => {
-      if (!photoViewer.open) return;
+      if (!photoViewer.open || photoDetail.open) return;
       if (event.key === "Escape") {
         event.preventDefault();
         photoViewer.close();
