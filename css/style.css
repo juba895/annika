@@ -113,14 +113,7 @@ nav {
 }
 
 .chapter-nav {
-  position: fixed;
-  z-index: 20;
-  top: 50%;
-  right: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  transform: translateY(-50%);
+  display: none;
 }
 
 .chapter-nav[hidden] {
@@ -445,7 +438,7 @@ h2 {
   font-style: normal;
 }
 
-.portfolio.section-wrap,
+.portfolio-heading.section-wrap,
 .instagram-section .section-wrap {
   width: min(1600px, 96vw);
 }
@@ -490,16 +483,14 @@ h2 {
 }
 
 .portfolio-feed {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 44px;
-  align-items: center;
-  gap: 12px;
-  padding-inline: 48px;
+  position: relative;
+  width: 100%;
 }
 
 .portfolio-grid {
   display: flex;
   align-items: stretch;
+  width: 100%;
   min-width: 0;
   gap: 18px;
   overflow-x: auto;
@@ -545,12 +536,31 @@ h2 {
 }
 
 .portfolio-card .image-placeholder {
-  aspect-ratio: 0.91;
+  height: var(--feature-section-min-height);
   transition: filter 180ms ease;
 }
 
 .portfolio-card .image-placeholder img {
   transition: transform 280ms ease;
+}
+
+.portfolio-feed .carousel-arrow {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#portfolio-previous {
+  left: 16px;
+}
+
+#portfolio-next {
+  right: 16px;
+}
+
+.portfolio-feed .carousel-arrow:hover:not(:disabled) {
+  transform: translateY(-50%) scale(1.06);
 }
 
 .portfolio-card:hover .image-placeholder {
@@ -911,48 +921,68 @@ html:has(.photo-viewer[open]) {
 }
 
 .instagram-feed {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 44px;
-  align-items: center;
-  gap: 12px;
+  position: relative;
+  width: 100%;
   margin-bottom: 24px;
-  padding-inline: 48px;
 }
 
-.instagram-grid {
+.instagram-track {
   display: flex;
   align-items: stretch;
-  min-width: 0;
-  gap: 18px;
+  width: 100%;
+  column-gap: 8px;
   overflow-x: auto;
   margin: 0;
-  padding: 8px 2px 16px;
+  padding: 0;
+  background: #fff;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
 
-.instagram-grid::-webkit-scrollbar {
+.instagram-track::-webkit-scrollbar {
   display: none;
 }
 
 .instagram-card {
-  position: relative;
-  display: flex;
-  flex: 0 0 min(400px, max(326px, 100%));
-  width: min(400px, max(326px, 100%));
-  background: #fff;
+  flex: 0 0 min(420px, max(260px, calc(100% - 4px)));
+  width: min(420px, max(260px, calc(100% - 4px)));
+  height: var(--feature-section-min-height);
+  overflow: hidden;
   scroll-snap-align: start;
 }
 
-.instagram-embed {
+.instagram-card-link {
   display: block;
-  flex: 0 0 auto;
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  margin: 0 !important;
-  background: #fff;
+  width: 100%;
+  height: 100%;
+  line-height: 0;
+}
+
+.instagram-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.instagram-feed .carousel-arrow {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#instagram-previous {
+  left: 16px;
+}
+
+#instagram-next {
+  right: 16px;
+}
+
+.instagram-feed .carousel-arrow:hover:not(:disabled) {
+  transform: translateY(-50%) scale(1.06);
 }
 
 .carousel-arrow {
@@ -1156,21 +1186,9 @@ html:has(.photo-viewer[open]) {
     margin-top: 36px;
   }
 
-  .portfolio.section-wrap,
+  .portfolio-heading.section-wrap,
   .instagram-section .section-wrap {
     width: 94vw;
-  }
-
-  .portfolio-feed {
-    grid-template-columns: 44px minmax(0, 1fr) 44px;
-    gap: 6px;
-    padding-inline: 0;
-  }
-
-  .instagram-feed {
-    grid-template-columns: 44px minmax(0, 1fr) 44px;
-    gap: 6px;
-    padding-inline: 0;
   }
 
   .carousel-arrow {
@@ -1186,14 +1204,15 @@ html:has(.photo-viewer[open]) {
     padding-block: 90px;
   }
 
+  .portfolio-card .image-placeholder,
+  .instagram-card {
+    height: 360px;
+  }
+
   .section-heading {
     align-items: flex-start;
     flex-direction: column;
     gap: 12px;
-  }
-
-  .portfolio-card .image-placeholder {
-    aspect-ratio: 1.12;
   }
 
   .photo-viewer {

@@ -1,3 +1,5 @@
+import { renderInstagram } from "./instagram.js?v=1";
+
 const setText = (selector, value) => {
   const element = document.querySelector(selector);
   if (element && typeof value === "string") {
@@ -507,83 +509,6 @@ const renderContact = (contact) => {
   });
 };
 
-const renderInstagram = (instagram) => {
-  const profileLink = document.querySelector("#instagram-profile");
-  const grid = document.querySelector("#instagram-grid");
-  const status = document.querySelector("#instagram-status");
-  const previousButton = document.querySelector("#instagram-previous");
-  const nextButton = document.querySelector("#instagram-next");
-  if (!profileLink || !grid || !status || !previousButton || !nextButton || !Array.isArray(instagram?.posts)) return;
-
-  setText("#instagram-title", instagram.title);
-  setText("#instagram-text", instagram.text);
-  const posts = [];
-
-  try {
-    const profileUrl = new URL(instagram.profileUrl);
-    if (profileUrl.protocol !== "https:" || profileUrl.hostname !== "www.instagram.com") {
-      throw new Error("Ungültige Instagram-Profiladresse.");
-    }
-    profileLink.href = profileUrl.href;
-    profileLink.textContent = `@${instagram.username}`;
-  } catch (error) {
-    console.error("Instagram-Profil konnte nicht eingerichtet werden:", error);
-    profileLink.hidden = true;
-  }
-
-  for (const post of instagram.posts) {
-    try {
-      const postUrl = new URL(post.url);
-      if (postUrl.protocol !== "https:" || postUrl.hostname !== "www.instagram.com") {
-        throw new Error("Ungültige Instagram-Beitragsadresse.");
-      }
-
-      posts.push({ url: postUrl.href, caption: post.caption });
-
-      const embed = document.createElement("blockquote");
-      embed.className = "instagram-media instagram-embed";
-      embed.dataset.instgrmPermalink = postUrl.href;
-      embed.dataset.instgrmVersion = "14";
-      const fallbackLink = document.createElement("a");
-      fallbackLink.href = postUrl.href;
-      fallbackLink.target = "_blank";
-      fallbackLink.rel = "noopener noreferrer";
-      fallbackLink.textContent = post.caption || "Beitrag auf Instagram ansehen";
-      embed.append(fallbackLink);
-      const card = document.createElement("div");
-      card.className = "instagram-card";
-      card.append(embed);
-      grid.append(card);
-    } catch (error) {
-      console.error("Instagram-Beitrag wurde übersprungen:", error);
-    }
-  }
-
-  if (posts.length === 0) {
-    status.textContent = "Es sind keine Instagram-Beiträge zum Laden vorhanden.";
-    return;
-  }
-
-  setupHorizontalScroller(grid, previousButton, nextButton, ".instagram-card");
-  status.textContent = "Instagram-Beiträge werden geladen …";
-  const script = document.createElement("script");
-  script.src = "https://www.instagram.com/embed.js";
-  script.async = true;
-  script.addEventListener("load", () => {
-    if (typeof window.instgrm?.Embeds?.process !== "function") {
-      status.textContent = "Instagram hat die Einbettung nicht bereitgestellt. Nutze die Beitragslinks oben.";
-      return;
-    }
-    window.instgrm.Embeds.process();
-    status.textContent = "";
-  }, { once: true });
-  script.addEventListener("error", () => {
-    status.textContent = "Der Instagram-Feed konnte nicht geladen werden. Bitte prüfe die Browser-/Tracking-Einstellungen.";
-    script.remove();
-  }, { once: true });
-  document.body.append(script);
-};
-
 const renderFooterSocials = (instagram, socials) => {
   const links = [
     {
@@ -744,7 +669,7 @@ const renderSite = (site) => {
   setImage(document.querySelector("#hero-image"), site.hero?.image, site.hero?.imageAlt ?? "");
   setImage(document.querySelector("#about-image"), site.about?.image, site.about?.imageAlt ?? "");
   renderPortfolio(site.portfolio, site.portfolioNavigation);
-  renderInstagram(site.instagram);
+  renderInstagram(site.instagram, setupHorizontalScroller);
 };
 
 let site;

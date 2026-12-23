@@ -12,7 +12,7 @@ Die Portfolio-Kategorien lassen sich wie der Instagram-Feed horizontal durchblä
 
 Auf großen Bildschirmen zeigt eine Punktnavigation am rechten Rand die Kapitel an und führt direkt dorthin. Ihre Bezeichnungen und Zielabschnitte stehen in `content/site.json`; auf schmalen Displays wird sie ausgeblendet. Die mobile Hauptnavigation öffnet sich über den Menüknopf als seitliches Dialog-Menü. Es lässt sich über Schließen, Escape oder einen Navigationslink bedienen; die Beschriftungen stehen in `content/site.json`.
 
-Die Instagram-Profiladresse und die eingebetteten Beitragslinks stehen ebenfalls in `content/site.json`. Die Beiträge werden über das offizielle Instagram-Embed geladen. Dafür wird beim Seitenaufruf eine Verbindung zu Instagram hergestellt; Browser- oder Tracking-Schutz kann Einbettungen blockieren. Die Auswahl ist fest und aktualisiert sich nicht automatisch. Für andere oder neuere Beiträge müssen die URLs dort aktualisiert werden. Instagram- und Facebook-Profil sind außerdem über beschriftete Icons im Footer erreichbar; die Facebook-Adresse und Screenreader-Beschriftungen stehen in `footerSocials`. Die horizontalen Karten lassen sich mit den seitlichen Pfeilen oder per Wisch-/Scrollgeste durchblättern; ihre Kartenflächen sind gleich hoch.
+Der Instagram-Bereich ist ein eigenes, rahmenloses Carousel. Beitragslinks, Bildpfade und Alternativtexte stehen in `content/site.json`; die zugehörigen lokalen Fotos liegen in `images/instagram/`. Beim Hinzufügen eines Beitrags werden dort Bildpfad, Alternativtext und Instagram-Link ergänzt. Die Fotos aktualisieren sich nicht automatisch und laden beim Anzeigen nicht von Instagram. Instagram- und Facebook-Profil sind außerdem über beschriftete Icons im Footer erreichbar; die Facebook-Adresse und Screenreader-Beschriftungen stehen in `footerSocials`. Die Bilder lassen sich mit den seitlichen Pfeilen oder per Wisch-/Scrollgeste durchblättern.
 
 Das Kontaktformular und die Empfängeradresse stehen in `content/site.json`. Name, Anlass und Nachricht sind Pflichtangaben; Wunschdatum, Wunschzeit, Ort, Personenzahl und „Wie hast du mich gefunden?“ sind optional. Eine E-Mail-Adresse für Rückfragen wird nicht abgefragt; falls eine Antwort gewünscht ist, muss sie in der Nachricht angegeben werden. Der Klartext-Entwurf hebt die Feldnamen in Großbuchstaben hervor und trennt die Nachricht optisch ab. Beim Absenden öffnet sich ein vorausgefüllter E-Mail-Entwurf im Mailprogramm; die absendende Person muss die E-Mail dort noch verschicken. Für automatischen Versand wäre ein zusätzlicher Formular-Dienst oder ein Backend nötig.
 
@@ -32,7 +32,9 @@ Rufe dann `http://localhost:8000` im Browser auf. Ein Server ist nötig, damit d
 
 - `index.html` – Seitenstruktur
 - `css/style.css` – Gestaltung und responsive Layouts
-- `js/main.js` – lädt Inhalte aus der JSON-Datei
+- `js/main.js` – lädt Inhalte aus der JSON-Datei und richtet die Website ein
+- `js/instagram.js` – rendert das lokale Instagram-Foto-Carousel
 - `content/site.json` – bearbeitbare Website-Inhalte
 - `images/` – eigene Fotos
+- `images/instagram/` – Fotos für das manuell gepflegte Instagram-Carousel
 - `images/gallery/` – Portfolio-Fotos und manuell gepflegte `index.json`-Dateilisten

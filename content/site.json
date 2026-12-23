@@ -157,30 +157,42 @@
     "profileUrl": "https://www.instagram.com/annikabanekfotografie/",
     "title": "Für mehr Persönlichkeit folge mir auf Instagram!",
     "text": "Einblicke in meine Arbeit und kleine Momente hinter den Kulissen.",
+    "navigation": {
+      "trackLabel": "Instagram-Fotos, horizontal durchscrollen",
+      "previousLabel": "Vorheriges Instagram-Foto",
+      "nextLabel": "Nächstes Instagram-Foto",
+      "emptyMessage": "Es sind keine Instagram-Fotos hinterlegt."
+    },
     "posts": [
       {
         "url": "https://www.instagram.com/p/CwnWKqRMMqT/",
-        "caption": "🫶🏼"
+        "image": "images/instagram/instagram-01.jpg",
+        "alt": "Schwarz-weißes Paarporträt: Ein Mann und eine Frau lehnen sich aneinander."
       },
       {
         "url": "https://www.instagram.com/p/CwhLB0xt22Z/",
-        "caption": "✨"
+        "image": "images/instagram/instagram-02.jpg",
+        "alt": "Ein Paar umarmt sich lachend vor einer hellen Steinmauer."
       },
       {
         "url": "https://www.instagram.com/p/Cv7d0ofSYBi/",
-        "caption": "April-Hochzeit 💛"
+        "image": "images/instagram/instagram-03.jpg",
+        "alt": "Ein Brautpaar sitzt vor einem roten Oldtimer auf einer Wiese."
       },
       {
         "url": "https://www.instagram.com/p/Cuwmv69t4bk/",
-        "caption": "✨"
+        "image": "images/instagram/instagram-04.jpg",
+        "alt": "Eine Braut mit Blumenstrauß im weißen Spitzenkleid vor herbstlichen Bäumen."
       },
       {
         "url": "https://www.instagram.com/p/CuSZnAsrIhl/",
-        "caption": "✨"
+        "image": "images/instagram/instagram-05.jpg",
+        "alt": "Schwarz-weißes Porträt eines Brautpaares, das sich aneinanderlehnt."
       },
       {
         "url": "https://www.instagram.com/p/CsLATN2tqnt/",
-        "caption": "💛"
+        "image": "images/instagram/instagram-06.jpg",
+        "alt": "Ein Paar steht auf einer Wiese unter einem Baum; die Frau erwartet ein Kind."
       }
     ]
   },
@@ -230,7 +242,7 @@
         "title": "Datenschutz",
         "paragraphs": [
           "Das Kontaktformular übermittelt keine Nachricht direkt an einen Website-Server. Beim Absenden wird ein vorausgefüllter E-Mail-Entwurf an die Kontaktadresse geöffnet; die Nachricht wird erst nach Bestätigung in deinem Mailprogramm versendet. Die Angaben einer Anfrage werden zur Bearbeitung und Beantwortung verwendet.",
-          "Auf der Startseite sind Beiträge von Instagram eingebettet. Wenn diese Inhalte geladen werden, kann dein Browser eine Verbindung zu Instagram herstellen. Für eine dortige Datenverarbeitung gelten die Datenschutzhinweise des Anbieters."
+          "Die Instagram-Fotos auf der Startseite werden lokal von dieser Website geladen. Beim Öffnen des Instagram-Profils oder einzelner Beiträge kann dein Browser eine Verbindung zu Instagram herstellen. Für eine dortige Datenverarbeitung gelten die Datenschutzhinweise des Anbieters."
         ]
       }
     ]

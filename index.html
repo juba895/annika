@@ -6,8 +6,8 @@
     <meta name="description" content="Fotografie für echte Momente und gemeinsame Erinnerungen.">
     <meta name="theme-color" content="#f8f6f2">
     <title>Fotografie</title>
-    <link rel="stylesheet" href="css/style.css?v=23">
-    <script src="js/main.js?v=12" type="module"></script>
+    <link rel="stylesheet" href="css/style.css?v=29">
+    <script src="js/main.js?v=13" type="module"></script>
   </head>
   <body>
     <header class="site-header site-header-main">
@@ -95,13 +95,15 @@
         </div>
       </section>
 
-      <section class="portfolio section-wrap" id="portfolio" aria-labelledby="portfolio-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Einblicke in meine Arbeit</p>
-            <h2 id="portfolio-title">Geschichten in Bildern</h2>
+      <section class="portfolio" id="portfolio" aria-labelledby="portfolio-title">
+        <div class="portfolio-heading section-wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Einblicke in meine Arbeit</p>
+              <h2 id="portfolio-title">Geschichten in Bildern</h2>
+            </div>
+            <p>Jeder Moment ist anders. Genau das macht ihn besonders.</p>
           </div>
-          <p>Jeder Moment ist anders. Genau das macht ihn besonders.</p>
         </div>
         <div class="portfolio-feed">
           <button class="carousel-arrow" id="portfolio-previous" type="button" aria-controls="portfolio-grid" disabled>
@@ -120,18 +122,18 @@
           <h2 id="instagram-title"></h2>
           <p class="instagram-copy" id="instagram-text"></p>
           <a class="text-link instagram-profile" id="instagram-profile" href="https://www.instagram.com/annikabanekfotografie/" target="_blank" rel="noopener noreferrer"></a>
-          <div class="instagram-feed">
-            <button class="carousel-arrow" id="instagram-previous" type="button" aria-label="Vorherige Instagram-Beiträge" aria-controls="instagram-grid" disabled>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"></path></svg>
-            </button>
-            <div class="instagram-grid" id="instagram-grid" aria-label="Instagram-Beiträge, horizontal durchscrollen" tabindex="0"></div>
-            <button class="carousel-arrow" id="instagram-next" type="button" aria-label="Weitere Instagram-Beiträge" aria-controls="instagram-grid" disabled>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"></path></svg>
-            </button>
-          </div>
-          <div class="instagram-controls">
-            <p class="instagram-status" id="instagram-status" role="status"></p>
-          </div>
+        </div>
+        <div class="instagram-feed">
+          <button class="carousel-arrow" id="instagram-previous" type="button" aria-label="Vorheriges Instagram-Foto" aria-controls="instagram-track" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"></path></svg>
+          </button>
+          <div class="instagram-track" id="instagram-track" aria-label="Instagram-Fotos, horizontal durchscrollen" tabindex="0"></div>
+          <button class="carousel-arrow" id="instagram-next" type="button" aria-label="Nächstes Instagram-Foto" aria-controls="instagram-track" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"></path></svg>
+          </button>
+        </div>
+        <div class="instagram-controls">
+          <p class="instagram-status" id="instagram-status" role="status"></p>
         </div>
       </section>
 
