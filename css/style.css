@@ -320,7 +320,7 @@ h2 {
 .hero-copy > p:not(.eyebrow) {
   max-width: 390px;
   margin-left: auto;
-  margin-bottom: 30px;
+  margin-bottom: 0;
 }
 
 .button {
@@ -492,10 +492,10 @@ h2 {
   align-items: stretch;
   width: 100%;
   min-width: 0;
-  gap: 18px;
+  gap: 8px;
   overflow-x: auto;
   margin: 0;
-  padding: 8px 2px 16px;
+  padding: 8px 0 16px;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -713,7 +713,7 @@ html:has(.photo-viewer[open]) {
 }
 
 .about-copy > p:not(.eyebrow) {
-  margin-bottom: 25px;
+  margin-bottom: 0;
 }
 
 .contact {
@@ -1246,6 +1246,10 @@ html:has(.photo-viewer[open]) {
     padding-block: 90px;
   }
 
+  .portfolio-card {
+    flex-basis: min(420px, max(260px, 72vw));
+  }
+
   .portfolio-card .image-placeholder,
   .instagram-card {
     height: 360px;
@@ -1286,6 +1290,11 @@ html:has(.photo-viewer[open]) {
 
   .instagram-section {
     padding-block: 80px;
+  }
+
+  .instagram-card {
+    flex-basis: min(420px, max(260px, 72vw));
+    width: min(420px, max(260px, 72vw));
   }
 
   .contact {
