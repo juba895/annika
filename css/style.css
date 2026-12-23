@@ -501,6 +501,11 @@ h2 {
   scrollbar-width: none;
 }
 
+.portfolio-grid.is-centered,
+.instagram-track.is-centered {
+  justify-content: center;
+}
+
 .portfolio-grid::-webkit-scrollbar {
   display: none;
 }
@@ -1034,6 +1039,43 @@ html:has(.photo-viewer[open]) {
   cursor: default;
 }
 
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 96px;
+  z-index: 20;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 54%);
+  border-radius: 50%;
+  background: rgb(41 41 35 / 78%);
+  color: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
+  text-decoration: none;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.back-to-top svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.back-to-top path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.back-to-top:hover {
+  background: #51493f;
+  transform: translateY(-2px);
+}
+
 .instagram-controls {
   text-align: center;
 }
@@ -1280,10 +1322,6 @@ html:has(.photo-viewer[open]) {
 
   .site-footer .footer-socials + .footer-link {
     padding-left: 12px;
-  }
-
-  .site-footer #imprint-link + .footer-link {
-    margin-left: 4px;
   }
 
   .site-footer .footer-link {

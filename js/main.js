@@ -168,6 +168,8 @@ const renderChapterNavigation = (chapters) => {
 
 const setupHorizontalScroller = (grid, previousButton, nextButton, itemSelector) => {
   const updateScrollButtons = () => {
+    const hasOverflow = grid.scrollWidth > grid.clientWidth + 3;
+    grid.classList.toggle("is-centered", !hasOverflow);
     previousButton.disabled = grid.scrollLeft <= 3;
     nextButton.disabled = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 3;
   };
@@ -184,8 +186,21 @@ const setupHorizontalScroller = (grid, previousButton, nextButton, itemSelector)
   nextButton.addEventListener("click", () => scrollGrid(1));
   grid.addEventListener("scroll", updateScrollButtons, { passive: true });
   grid.addEventListener("load", updateScrollButtons, true);
+  const resizeObserver = new ResizeObserver(updateScrollButtons);
+  resizeObserver.observe(grid);
   window.addEventListener("resize", updateScrollButtons);
   updateScrollButtons();
+};
+
+const setupBackToTop = () => {
+  const button = document.querySelector(".back-to-top");
+  const topSection = document.querySelector("#start");
+  if (!button || !topSection) return;
+
+  const observer = new IntersectionObserver(([entry]) => {
+    button.hidden = entry.isIntersecting;
+  });
+  observer.observe(topSection);
 };
 
 const renderPortfolio = (items, navigation) => {
@@ -686,3 +701,4 @@ try {
 }
 
 if (site !== undefined) renderSite(site);
+setupBackToTop();

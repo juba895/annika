@@ -6,11 +6,11 @@
     <meta name="description" content="Fotografie für echte Momente und gemeinsame Erinnerungen.">
     <meta name="theme-color" content="#f8f6f2">
     <title>Fotografie</title>
-    <link rel="stylesheet" href="css/style.css?v=29">
-    <script src="js/main.js?v=13" type="module"></script>
+    <link rel="stylesheet" href="css/style.css?v=33">
+    <script src="js/main.js?v=16" type="module"></script>
   </head>
   <body>
-    <header class="site-header site-header-main">
+    <header class="site-header site-header-main" id="page-top">
       <a class="brand" id="brand" href="#start">
         <img src="images/logo-annika-banek.png" alt="Annika Banek Fotografie">
       </a>
@@ -197,6 +197,12 @@
       <div class="photo-viewer-gallery" id="photo-viewer-gallery" role="region" tabindex="0"></div>
     </dialog>
 
+    <a class="back-to-top" href="#page-top" aria-label="Zurück zum Seitenanfang" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="m5 15 7-7 7 7"></path>
+      </svg>
+    </a>
+
     <footer class="site-footer">
       <div class="footer-branding">
         <a class="brand" id="footer-brand" href="#start">
@@ -219,7 +225,6 @@
           </a>
         </div>
         <a class="footer-link" id="imprint-link" href="impressum.html"></a>
-        <a class="footer-link" href="#start">Nach oben ↑</a>
       </nav>
     </footer>
   </body>
